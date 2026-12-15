@@ -1,0 +1,3 @@
+# Cloudflare Pages: SPA fallback for React Router.
+# Security headers live in public/_headers (Pages ignores header rules here).
+/*    /index.html   200

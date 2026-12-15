@@ -1,0 +1,132 @@
+/**
+ * Restore a backup and move the data folder (Settings → Your data), against a real app in a temp folder. The desktop
+ * hooks are fakes: "restart" closes the app, runs the step Electron would run, and starts it again the same way.
+ * Run: npm run test:server
+ */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { startApp, type DesktopHooks, type RunningApp } from "../app";
+import { resolveAppDir } from "../datadir";
+import { check, done } from "./harness";
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kontomate-datadir-test-"));
+const base = path.join(tmp, "userData");
+const staticDir = path.join(tmp, "dist");
+fs.mkdirSync(staticDir);
+fs.writeFileSync(path.join(staticDir, "index.html"), "<!doctype html>");
+
+let picked: string | null = null;
+let pendingRestart: Promise<void> | null = null;
+let app: RunningApp;
+
+const hooks: DesktopHooks = {
+  baseDir: base,
+  restart: (after) => {
+    pendingRestart = (async () => {
+      await app.close();
+      after?.();
+      app = await start();
+    })();
+  },
+  pickFile: async () => picked,
+  pickFolder: async () => picked,
+};
+const start = () => startApp({ appDir: resolveAppDir(base), staticDir, version: "test", desktop: hooks });
+
+async function api(body: Record<string, unknown>) {
+  const token = fs.readFileSync(path.join(app.appDir, "token"), "utf8").trim();
+  const r = await fetch(`http://127.0.0.1:${app.server.port}/api/backup`, {
+    method: "POST", headers: { "Content-Type": "application/json", Cookie: `kontomate_local=${token}` }, body: JSON.stringify(body),
+  });
+  return { status: r.status, body: await r.json() as Record<string, unknown> };
+}
+async function restarted() {
+  for (let i = 0; i < 50 && !pendingRestart; i++) await new Promise((r) => setTimeout(r, 50));
+  await pendingRestart;
+  pendingRestart = null;
+}
+const count = async (d: string) => (await app.db.one<{ n: number }>("SELECT count(*)::int AS n FROM transactions WHERE description = $1", [d]))?.n;
+const today = new Date().toISOString().slice(0, 10);
+
+app = await start();
+try {
+  // --- Restore ---
+  await app.db.finance("transactions.add", { amount: -10, description: "Before backup", booked_at: today });
+  const made = await api({ action: "now" });
+  const backupName = String(made.body.file);
+  await app.db.finance("transactions.add", { amount: -20, description: "After backup", booked_at: today });
+
+  let st = await api({ action: "status" });
+  check("status offers restore and move on the desktop", st.body.can_restore === true && st.body.can_move === true, st.body);
+
+  const notGz = path.join(tmp, "notes.txt");
+  fs.writeFileSync(notGz, "hello");
+  picked = notGz;
+  let r = await api({ action: "restore" });
+  check("a file that isn't a backup is refused", r.status === 400 && r.body.error === "restore_invalid_file", r);
+  check("…and nothing restarts", pendingRestart === null && !fs.existsSync(path.join(app.appDir, "restore.json")), null);
+  picked = null;
+  r = await api({ action: "restore" });
+  check("cancelling the file picker changes nothing", r.body.cancelled === true, r);
+  r = await api({ action: "restore", name: "../../etc/passwd" });
+  check("only a backup from the list can be named", r.body.error === "restore_file_missing", r);
+
+  r = await api({ action: "restore", name: backupName });
+  check("restore from the list restarts", r.body.restarting === true, r);
+  await restarted();
+  check("after the restart, the backup's data is back", await count("Before backup") === 1 && await count("After backup") === 0, null);
+  st = await api({ action: "status" });
+  check("Settings is told which backup was restored", (st.body.last_start as { restored?: string }).restored === backupName, st.body.last_start);
+  const aside = fs.readdirSync(path.join(app.appDir, "backups")).filter((n) => n.startsWith("before-restore-"));
+  check("the data from before the restore is kept aside", aside.length === 1 && fs.existsSync(path.join(app.appDir, "backups", aside[0], "PG_VERSION")), aside);
+
+  // A broken backup: the old data comes back.
+  const broken = path.join(tmp, "broken.tar.gz");
+  fs.writeFileSync(broken, Buffer.concat([Buffer.from([0x1f, 0x8b]), Buffer.from("not really a tarball")]));
+  picked = broken;
+  r = await api({ action: "restore" });
+  check("a gzip file that isn't a KontoMate backup is refused up front", r.body.error === "restore_invalid_file", r);
+  // …and if one gets past that (a note written by hand), the start finds it and keeps the data.
+  fs.writeFileSync(path.join(app.appDir, "restore.json"), JSON.stringify({ file: broken }));
+  hooks.restart();
+  await restarted();
+  st = await api({ action: "status" });
+  check("a backup that can't be opened leaves the data as it was", await count("Before backup") === 1
+    && (st.body.last_start as { failed?: string }).failed === "restore_failed", st.body.last_start);
+
+  // --- Move ---
+  fs.writeFileSync(path.join(base, "Chromium-cache"), "the system's own file stays");
+  const elsewhere = path.join(tmp, "elsewhere");
+  fs.mkdirSync(elsewhere);
+  fs.writeFileSync(path.join(elsewhere, "someone else's file"), "x");
+  picked = elsewhere;
+  r = await api({ action: "move" });
+  check("a folder that isn't empty gets a KontoMate folder inside", r.body.restarting === true && r.body.target === path.join(elsewhere, "KontoMate"), r);
+  await restarted();
+  const moved = path.join(elsewhere, "KontoMate");
+  check("the app now runs from the new folder", app.appDir === moved && resolveAppDir(base) === moved, app.appDir);
+  check("…with the same data", await count("Before backup") === 1, null);
+  check("the old copy is removed after the start, the system's own files stay", !fs.existsSync(path.join(base, "data"))
+    && !fs.existsSync(path.join(base, "token")) && fs.existsSync(path.join(base, "Chromium-cache")), fs.readdirSync(base));
+  check("the MCP bridge finds the moved app through the pointer", fs.existsSync(path.join(resolveAppDir(base), "server.json")), null);
+
+  picked = moved;
+  r = await api({ action: "move" });
+  check("moving to where the data already is is refused", r.body.error === "move_same", r);
+  picked = path.join(moved, "data");
+  r = await api({ action: "move" });
+  check("moving inside the data folder is refused", r.body.error === "move_inside", r);
+
+  // And back to the default place, which also holds the system's files.
+  picked = base;
+  r = await api({ action: "move" });
+  check("moving back to the default folder is allowed", r.body.restarting === true && r.body.target === base, r);
+  await restarted();
+  check("back home: data there, pointer gone, moved copy removed", app.appDir === base && await count("Before backup") === 1
+    && !fs.existsSync(path.join(base, "location.json")) && !fs.existsSync(path.join(moved, "data")), fs.readdirSync(base));
+} finally {
+  await app.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+done();

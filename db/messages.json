@@ -1,0 +1,1222 @@
+{
+  "price.above": {
+    "en": "{symbol} above {price}",
+    "bg": "{symbol} над {price}",
+    "de": "{symbol} über {price}",
+    "es": "{symbol} por encima de {price}",
+    "fr": "{symbol} au-dessus de {price}",
+    "it": "{symbol} sopra {price}",
+    "pl": "{symbol} powyżej {price}",
+    "ro": "{symbol} peste {price}"
+  },
+  "price.below": {
+    "en": "{symbol} below {price}",
+    "bg": "{symbol} под {price}",
+    "de": "{symbol} unter {price}",
+    "es": "{symbol} por debajo de {price}",
+    "fr": "{symbol} en dessous de {price}",
+    "it": "{symbol} sotto {price}",
+    "pl": "{symbol} poniżej {price}",
+    "ro": "{symbol} sub {price}"
+  },
+  "price.move": {
+    "en": "{symbol} is moving sharply: {pct}% in 24h",
+    "bg": "{symbol} се движи силно: {pct}% за 24ч",
+    "de": "{symbol} bewegt sich stark: {pct} % in 24 Std.",
+    "es": "{symbol} se mueve con fuerza: {pct} % en 24 h",
+    "fr": "{symbol} bouge fortement : {pct} % en 24 h",
+    "it": "{symbol} si muove molto: {pct}% in 24 h",
+    "pl": "{symbol} mocno się porusza: {pct}% w 24 h",
+    "ro": "{symbol} se mișcă puternic: {pct}% în 24 h"
+  },
+  "price.body": {
+    "en": "{asset} is at {price}{change}.",
+    "bg": "{asset} е {price}{change}.",
+    "de": "{asset} steht bei {price}{change}.",
+    "es": "{asset} está a {price}{change}.",
+    "fr": "{asset} est à {price}{change}.",
+    "it": "{asset} è a {price}{change}.",
+    "pl": "{asset} kosztuje {price}{change}.",
+    "ro": "{asset} este la {price}{change}."
+  },
+  "price.change": {
+    "en": " ({pct}% in 24h)",
+    "bg": " ({pct}% за 24ч)",
+    "de": " ({pct} % in 24 Std.)",
+    "es": " ({pct} % en 24 h)",
+    "fr": " ({pct} % en 24 h)",
+    "it": " ({pct}% in 24 h)",
+    "pl": " ({pct}% w 24 h)",
+    "ro": " ({pct}% în 24 h)"
+  },
+  "price.perGram": {
+    "en": "/g",
+    "bg": "/г",
+    "de": "/g",
+    "es": "/g",
+    "fr": "/g",
+    "it": "/g",
+    "pl": "/g",
+    "ro": "/g"
+  },
+  "budget.whole": {
+    "en": "The monthly budget is used up",
+    "bg": "Месечният бюджет е изчерпан",
+    "de": "Das Monatsbudget ist aufgebraucht",
+    "es": "El presupuesto mensual se ha agotado",
+    "fr": "Le budget mensuel est épuisé",
+    "it": "Il budget mensile è esaurito",
+    "pl": "Miesięczny budżet się wyczerpał",
+    "ro": "Bugetul lunar s-a epuizat"
+  },
+  "budget.category": {
+    "en": "Budget “{category}” is used up",
+    "bg": "Бюджет „{category}“ е изчерпан",
+    "de": "Budget „{category}“ ist aufgebraucht",
+    "es": "El presupuesto «{category}» se ha agotado",
+    "fr": "Le budget « {category} » est épuisé",
+    "it": "Il budget «{category}» è esaurito",
+    "pl": "Budżet „{category}” się wyczerpał",
+    "ro": "Bugetul „{category}” s-a epuizat"
+  },
+  "budget.body": {
+    "en": "Spent {spent} of {budget} ({pct}%) this month.",
+    "bg": "Похарчени {spent} от {budget} ({pct}%) този месец.",
+    "de": "{spent} von {budget} ({pct} %) diesen Monat ausgegeben.",
+    "es": "Gastado {spent} de {budget} ({pct} %) este mes.",
+    "fr": "{spent} dépensés sur {budget} ({pct} %) ce mois-ci.",
+    "it": "Spesi {spent} su {budget} ({pct}%) questo mese.",
+    "pl": "Wydano {spent} z {budget} ({pct}%) w tym miesiącu.",
+    "ro": "Cheltuit {spent} din {budget} ({pct}%) luna aceasta."
+  },
+  "large.title": {
+    "en": "Large expense: {amount}",
+    "bg": "Голям разход: {amount}",
+    "de": "Große Ausgabe: {amount}",
+    "es": "Gasto grande: {amount}",
+    "fr": "Grosse dépense : {amount}",
+    "it": "Spesa elevata: {amount}",
+    "pl": "Duży wydatek: {amount}",
+    "ro": "Cheltuială mare: {amount}"
+  },
+  "large.body": {
+    "en": "{who} — {account}, {date}.",
+    "bg": "{who} — {account}, {date}.",
+    "de": "{who} — {account}, {date}.",
+    "es": "{who} — {account}, {date}.",
+    "fr": "{who} — {account}, {date}.",
+    "it": "{who} — {account}, {date}.",
+    "pl": "{who} — {account}, {date}.",
+    "ro": "{who} — {account}, {date}."
+  },
+  "noDescription": {
+    "en": "No description",
+    "bg": "Без описание",
+    "de": "Ohne Beschreibung",
+    "es": "Sin descripción",
+    "fr": "Sans description",
+    "it": "Senza descrizione",
+    "pl": "Bez opisu",
+    "ro": "Fără descriere"
+  },
+  "low.title": {
+    "en": "Low balance: {account}",
+    "bg": "Нисък баланс: {account}",
+    "de": "Niedriger Kontostand: {account}",
+    "es": "Saldo bajo: {account}",
+    "fr": "Solde bas : {account}",
+    "it": "Saldo basso: {account}",
+    "pl": "Niskie saldo: {account}",
+    "ro": "Sold scăzut: {account}"
+  },
+  "low.body": {
+    "en": "Available {amount} (threshold {threshold}).",
+    "bg": "Наличност {amount} (праг {threshold}).",
+    "de": "Verfügbar {amount} (Schwelle {threshold}).",
+    "es": "Disponible {amount} (umbral {threshold}).",
+    "fr": "Disponible {amount} (seuil {threshold}).",
+    "it": "Disponibile {amount} (soglia {threshold}).",
+    "pl": "Dostępne {amount} (próg {threshold}).",
+    "ro": "Disponibil {amount} (prag {threshold})."
+  },
+  "recurring.title": {
+    "en": "Investment: {name}",
+    "bg": "Инвестиция: {name}",
+    "de": "Investition: {name}",
+    "es": "Inversión: {name}",
+    "fr": "Investissement : {name}",
+    "it": "Investimento: {name}",
+    "pl": "Inwestycja: {name}",
+    "ro": "Investiție: {name}"
+  },
+  "recurring.today": {
+    "en": "{amount} into {platform}, today.",
+    "bg": "{amount} в {platform} — днес.",
+    "de": "{amount} bei {platform}, heute.",
+    "es": "{amount} en {platform}, hoy.",
+    "fr": "{amount} sur {platform}, aujourd’hui.",
+    "it": "{amount} su {platform}, oggi.",
+    "pl": "{amount} w {platform}, dzisiaj.",
+    "ro": "{amount} în {platform}, azi."
+  },
+  "recurring.overdue": {
+    "en": "{amount} into {platform}, overdue since {date}.",
+    "bg": "{amount} в {platform} — просрочена от {date}.",
+    "de": "{amount} bei {platform}, überfällig seit {date}.",
+    "es": "{amount} en {platform}, vencida desde el {date}.",
+    "fr": "{amount} sur {platform}, en retard depuis le {date}.",
+    "it": "{amount} su {platform}, in ritardo dal {date}.",
+    "pl": "{amount} w {platform}, zaległa od {date}.",
+    "ro": "{amount} în {platform}, întârziată din {date}."
+  },
+  "recurring.due": {
+    "en": "{amount} into {platform}, on {date}.",
+    "bg": "{amount} в {platform} — на {date}.",
+    "de": "{amount} bei {platform}, am {date}.",
+    "es": "{amount} en {platform}, el {date}.",
+    "fr": "{amount} sur {platform}, le {date}.",
+    "it": "{amount} su {platform}, il {date}.",
+    "pl": "{amount} w {platform}, {date}.",
+    "ro": "{amount} în {platform}, pe {date}."
+  },
+  "sync.expired": {
+    "en": "Access expired: {name}",
+    "bg": "Изтекъл достъп: {name}",
+    "de": "Zugriff abgelaufen: {name}",
+    "es": "Acceso caducado: {name}",
+    "fr": "Accès expiré : {name}",
+    "it": "Accesso scaduto: {name}",
+    "pl": "Dostęp wygasł: {name}",
+    "ro": "Acces expirat: {name}"
+  },
+  "sync.error": {
+    "en": "Sync error: {name}",
+    "bg": "Грешка при синхронизация: {name}",
+    "de": "Synchronisierungsfehler: {name}",
+    "es": "Error de sincronización: {name}",
+    "fr": "Erreur de synchronisation : {name}",
+    "it": "Errore di sincronizzazione: {name}",
+    "pl": "Błąd synchronizacji: {name}",
+    "ro": "Eroare de sincronizare: {name}"
+  },
+  "sync.check": {
+    "en": "Check the connection.",
+    "bg": "Проверете връзката.",
+    "de": "Prüfe die Verbindung.",
+    "es": "Revisa la conexión.",
+    "fr": "Vérifiez la connexion.",
+    "it": "Controlla la connessione.",
+    "pl": "Sprawdź połączenie.",
+    "ro": "Verifică conexiunea."
+  },
+  "report.title": {
+    "en": "Monthly report for {period}",
+    "bg": "Месечен отчет за {period}",
+    "de": "Monatsbericht für {period}",
+    "es": "Informe mensual de {period}",
+    "fr": "Rapport mensuel de {period}",
+    "it": "Report mensile di {period}",
+    "pl": "Raport miesięczny za {period}",
+    "ro": "Raport lunar pentru {period}"
+  },
+  "report.body": {
+    "en": "Your financial report is ready.",
+    "bg": "Вашият финансов отчет е готов.",
+    "de": "Dein Finanzbericht ist fertig.",
+    "es": "Tu informe financiero está listo.",
+    "fr": "Votre rapport financier est prêt.",
+    "it": "Il tuo report finanziario è pronto.",
+    "pl": "Twój raport finansowy jest gotowy.",
+    "ro": "Raportul tău financiar este gata."
+  },
+  "portfolio.account": {
+    "en": "{platform} (portfolio)",
+    "bg": "{platform} (портфейл)",
+    "de": "{platform} (Depot)",
+    "es": "{platform} (cartera)",
+    "fr": "{platform} (portefeuille)",
+    "it": "{platform} (portafoglio)",
+    "pl": "{platform} (portfel)",
+    "ro": "{platform} (portofoliu)"
+  },
+  "recurring.grams": {
+    "en": "{quantity} g",
+    "bg": "{quantity} г",
+    "de": "{quantity} g",
+    "es": "{quantity} g",
+    "fr": "{quantity} g",
+    "it": "{quantity} g",
+    "pl": "{quantity} g",
+    "ro": "{quantity} g"
+  },
+  "recurring.units": {
+    "en": "{quantity} pcs",
+    "bg": "{quantity} бр.",
+    "de": "{quantity} Stk.",
+    "es": "{quantity} uds.",
+    "fr": "{quantity} pcs",
+    "it": "{quantity} pz.",
+    "pl": "{quantity} szt.",
+    "ro": "{quantity} buc."
+  },
+  "recurring.approx": {
+    "en": "{quantity} (≈ {amount})",
+    "bg": "{quantity} (≈ {amount})",
+    "de": "{quantity} (≈ {amount})",
+    "es": "{quantity} (≈ {amount})",
+    "fr": "{quantity} (≈ {amount})",
+    "it": "{quantity} (≈ {amount})",
+    "pl": "{quantity} (≈ {amount})",
+    "ro": "{quantity} (≈ {amount})"
+  },
+  "vehicle.title": {
+    "en": "{car}: {item}",
+    "bg": "{car}: {item}",
+    "de": "{car}: {item}",
+    "es": "{car}: {item}",
+    "fr": "{car} : {item}",
+    "it": "{car}: {item}",
+    "pl": "{car}: {item}",
+    "ro": "{car}: {item}"
+  },
+  "vehicle.due": {
+    "en": "Due on {date}{amount}.",
+    "bg": "Предстои на {date}{amount}.",
+    "de": "Fällig am {date}{amount}.",
+    "es": "Vence el {date}{amount}.",
+    "fr": "À faire le {date}{amount}.",
+    "it": "In scadenza il {date}{amount}.",
+    "pl": "Termin: {date}{amount}.",
+    "ro": "Scadent pe {date}{amount}."
+  },
+  "vehicle.today": {
+    "en": "Due today{amount}.",
+    "bg": "Днес е крайният срок{amount}.",
+    "de": "Heute fällig{amount}.",
+    "es": "Vence hoy{amount}.",
+    "fr": "À faire aujourd’hui{amount}.",
+    "it": "Scade oggi{amount}.",
+    "pl": "Termin dzisiaj{amount}.",
+    "ro": "Scadent azi{amount}."
+  },
+  "vehicle.overdue": {
+    "en": "Overdue since {date}{amount}.",
+    "bg": "Просрочено от {date}{amount}.",
+    "de": "Überfällig seit {date}{amount}.",
+    "es": "Vencido desde el {date}{amount}.",
+    "fr": "En retard depuis le {date}{amount}.",
+    "it": "Scaduto dal {date}{amount}.",
+    "pl": "Po terminie od {date}{amount}.",
+    "ro": "Întârziat din {date}{amount}."
+  },
+  "vehicle.kind.fuel": {
+    "en": "Fuel",
+    "bg": "Гориво",
+    "de": "Kraftstoff",
+    "es": "Combustible",
+    "fr": "Carburant",
+    "it": "Carburante",
+    "pl": "Paliwo",
+    "ro": "Combustibil"
+  },
+  "vehicle.kind.insurance": {
+    "en": "Third-party liability insurance",
+    "bg": "Гражданска отговорност",
+    "de": "Kfz-Haftpflicht",
+    "es": "Seguro obligatorio",
+    "fr": "Assurance responsabilité civile",
+    "it": "RC auto",
+    "pl": "OC",
+    "ro": "RCA"
+  },
+  "vehicle.kind.casco": {
+    "en": "Comprehensive insurance (KASKO)",
+    "bg": "Каско",
+    "de": "Kaskoversicherung",
+    "es": "Seguro a todo riesgo",
+    "fr": "Assurance tous risques",
+    "it": "Kasko",
+    "pl": "AC",
+    "ro": "CASCO"
+  },
+  "vehicle.kind.vignette": {
+    "en": "Vignette",
+    "bg": "Винетка",
+    "de": "Vignette",
+    "es": "Viñeta",
+    "fr": "Vignette",
+    "it": "Vignetta",
+    "pl": "Winieta",
+    "ro": "Rovinietă"
+  },
+  "vehicle.kind.tires": {
+    "en": "Tyres",
+    "bg": "Гуми",
+    "de": "Reifen",
+    "es": "Neumáticos",
+    "fr": "Pneus",
+    "it": "Pneumatici",
+    "pl": "Opony",
+    "ro": "Anvelope"
+  },
+  "vehicle.kind.service": {
+    "en": "Service (oil, filters)",
+    "bg": "Обслужване (масло, филтри)",
+    "de": "Wartung (Öl, Filter)",
+    "es": "Mantenimiento (aceite, filtros)",
+    "fr": "Entretien (huile, filtres)",
+    "it": "Tagliando (olio, filtri)",
+    "pl": "Serwis (olej, filtry)",
+    "ro": "Revizie (ulei, filtre)"
+  },
+  "vehicle.kind.repair": {
+    "en": "Repair",
+    "bg": "Ремонт",
+    "de": "Reparatur",
+    "es": "Reparación",
+    "fr": "Réparation",
+    "it": "Riparazione",
+    "pl": "Naprawa",
+    "ro": "Reparație"
+  },
+  "vehicle.kind.inspection": {
+    "en": "Technical inspection",
+    "bg": "Технически преглед",
+    "de": "Hauptuntersuchung",
+    "es": "Inspección técnica",
+    "fr": "Contrôle technique",
+    "it": "Revisione",
+    "pl": "Przegląd techniczny",
+    "ro": "ITP"
+  },
+  "vehicle.kind.tax": {
+    "en": "Vehicle tax",
+    "bg": "Данък",
+    "de": "Kfz-Steuer",
+    "es": "Impuesto de circulación",
+    "fr": "Taxe sur le véhicule",
+    "it": "Bollo auto",
+    "pl": "Podatek",
+    "ro": "Impozit auto"
+  },
+  "vehicle.kind.parking": {
+    "en": "Parking and tolls",
+    "bg": "Паркинг и пътни такси",
+    "de": "Parken und Maut",
+    "es": "Aparcamiento y peajes",
+    "fr": "Stationnement et péages",
+    "it": "Parcheggi e pedaggi",
+    "pl": "Parking i opłaty drogowe",
+    "ro": "Parcare și taxe de drum"
+  },
+  "vehicle.kind.wash": {
+    "en": "Car wash",
+    "bg": "Автомивка",
+    "de": "Autowäsche",
+    "es": "Lavado",
+    "fr": "Lavage",
+    "it": "Autolavaggio",
+    "pl": "Myjnia",
+    "ro": "Spălătorie"
+  },
+  "vehicle.kind.fine": {
+    "en": "Fines",
+    "bg": "Глоби",
+    "de": "Bußgelder",
+    "es": "Multas",
+    "fr": "Amendes",
+    "it": "Multe",
+    "pl": "Mandaty",
+    "ro": "Amenzi"
+  },
+  "vehicle.kind.other": {
+    "en": "Other",
+    "bg": "Друго",
+    "de": "Sonstiges",
+    "es": "Otros",
+    "fr": "Autre",
+    "it": "Altro",
+    "pl": "Inne",
+    "ro": "Altele"
+  },
+  "property.kind.rent": {
+    "en": "Rent",
+    "bg": "Наем",
+    "de": "Miete",
+    "es": "Alquiler",
+    "fr": "Loyer",
+    "it": "Affitto",
+    "pl": "Czynsz najmu",
+    "ro": "Chirie"
+  },
+  "property.kind.mortgage": {
+    "en": "Mortgage",
+    "bg": "Ипотечен кредит",
+    "de": "Hypothek",
+    "es": "Hipoteca",
+    "fr": "Prêt immobilier",
+    "it": "Mutuo",
+    "pl": "Kredyt hipoteczny",
+    "ro": "Credit ipotecar"
+  },
+  "property.kind.electricity": {
+    "en": "Electricity",
+    "bg": "Ток",
+    "de": "Strom",
+    "es": "Electricidad",
+    "fr": "Électricité",
+    "it": "Elettricità",
+    "pl": "Prąd",
+    "ro": "Electricitate"
+  },
+  "property.kind.water": {
+    "en": "Water",
+    "bg": "Вода",
+    "de": "Wasser",
+    "es": "Agua",
+    "fr": "Eau",
+    "it": "Acqua",
+    "pl": "Woda",
+    "ro": "Apă"
+  },
+  "property.kind.heating": {
+    "en": "Heating",
+    "bg": "Парно",
+    "de": "Heizung",
+    "es": "Calefacción",
+    "fr": "Chauffage",
+    "it": "Riscaldamento",
+    "pl": "Ogrzewanie",
+    "ro": "Încălzire"
+  },
+  "property.kind.gas": {
+    "en": "Gas",
+    "bg": "Газ",
+    "de": "Gas",
+    "es": "Gas",
+    "fr": "Gaz",
+    "it": "Gas",
+    "pl": "Gaz",
+    "ro": "Gaz"
+  },
+  "property.kind.internet": {
+    "en": "Internet and TV",
+    "bg": "Интернет и телевизия",
+    "de": "Internet und TV",
+    "es": "Internet y TV",
+    "fr": "Internet et TV",
+    "it": "Internet e TV",
+    "pl": "Internet i TV",
+    "ro": "Internet și TV"
+  },
+  "property.kind.fees": {
+    "en": "Building fees",
+    "bg": "Входна такса",
+    "de": "Hausgeld",
+    "es": "Comunidad",
+    "fr": "Charges de copropriété",
+    "it": "Spese condominiali",
+    "pl": "Opłaty wspólnoty",
+    "ro": "Întreținere bloc"
+  },
+  "property.kind.tax": {
+    "en": "Property tax and garbage fee",
+    "bg": "Данък сгради и такса смет",
+    "de": "Grundsteuer und Müllgebühr",
+    "es": "IBI y tasa de basuras",
+    "fr": "Taxe foncière et ordures",
+    "it": "IMU e TARI",
+    "pl": "Podatek od nieruchomości i śmieci",
+    "ro": "Impozit clădire și salubrizare"
+  },
+  "property.kind.insurance": {
+    "en": "Home insurance",
+    "bg": "Застраховка имот",
+    "de": "Hausratversicherung",
+    "es": "Seguro de hogar",
+    "fr": "Assurance habitation",
+    "it": "Assicurazione casa",
+    "pl": "Ubezpieczenie domu",
+    "ro": "Asigurare locuință"
+  },
+  "property.kind.repair": {
+    "en": "Repairs and maintenance",
+    "bg": "Ремонт и поддръжка",
+    "de": "Reparaturen und Instandhaltung",
+    "es": "Reparaciones y mantenimiento",
+    "fr": "Réparations et entretien",
+    "it": "Riparazioni e manutenzione",
+    "pl": "Naprawy i konserwacja",
+    "ro": "Reparații și întreținere"
+  },
+  "property.kind.furnishing": {
+    "en": "Furniture and appliances",
+    "bg": "Обзавеждане и техника",
+    "de": "Möbel und Geräte",
+    "es": "Muebles y electrodomésticos",
+    "fr": "Meubles et électroménager",
+    "it": "Mobili ed elettrodomestici",
+    "pl": "Meble i AGD",
+    "ro": "Mobilă și electrocasnice"
+  },
+  "property.kind.cleaning": {
+    "en": "Cleaning",
+    "bg": "Почистване",
+    "de": "Reinigung",
+    "es": "Limpieza",
+    "fr": "Ménage",
+    "it": "Pulizie",
+    "pl": "Sprzątanie",
+    "ro": "Curățenie"
+  },
+  "property.kind.other": {
+    "en": "Other",
+    "bg": "Друго",
+    "de": "Sonstiges",
+    "es": "Otros",
+    "fr": "Autre",
+    "it": "Altro",
+    "pl": "Inne",
+    "ro": "Altele"
+  },
+  "property.kind.rent_income": {
+    "en": "Rent received",
+    "bg": "Получен наем",
+    "de": "Erhaltene Miete",
+    "es": "Alquiler cobrado",
+    "fr": "Loyer perçu",
+    "it": "Affitto incassato",
+    "pl": "Otrzymany czynsz",
+    "ro": "Chirie încasată"
+  },
+  "demo.bank": {
+    "en": "Demo Bank",
+    "bg": "Демо банка",
+    "de": "Demobank",
+    "es": "Banco demo",
+    "fr": "Banque démo",
+    "it": "Banca demo",
+    "pl": "Bank demo",
+    "ro": "Banca demo"
+  },
+  "demo.current": {
+    "en": "Current account",
+    "bg": "Разплащателна сметка",
+    "de": "Girokonto",
+    "es": "Cuenta corriente",
+    "fr": "Compte courant",
+    "it": "Conto corrente",
+    "pl": "Konto osobiste",
+    "ro": "Cont curent"
+  },
+  "demo.savings": {
+    "en": "Savings account",
+    "bg": "Спестовна сметка",
+    "de": "Sparkonto",
+    "es": "Cuenta de ahorro",
+    "fr": "Compte épargne",
+    "it": "Conto di risparmio",
+    "pl": "Konto oszczędnościowe",
+    "ro": "Cont de economii"
+  },
+  "demo.broker": {
+    "en": "Demo Broker",
+    "bg": "Демо брокер",
+    "de": "Demobroker",
+    "es": "Bróker demo",
+    "fr": "Courtier démo",
+    "it": "Broker demo",
+    "pl": "Broker demo",
+    "ro": "Broker demo"
+  },
+  "demo.salary": {
+    "en": "Salary",
+    "bg": "Заплата",
+    "de": "Gehalt",
+    "es": "Nómina",
+    "fr": "Salaire",
+    "it": "Stipendio",
+    "pl": "Wynagrodzenie",
+    "ro": "Salariu"
+  },
+  "demo.rent": {
+    "en": "Rent",
+    "bg": "Наем",
+    "de": "Miete",
+    "es": "Alquiler",
+    "fr": "Loyer",
+    "it": "Affitto",
+    "pl": "Czynsz",
+    "ro": "Chirie"
+  },
+  "demo.landlord": {
+    "en": "Landlord",
+    "bg": "Хазяин",
+    "de": "Vermieter",
+    "es": "Casero",
+    "fr": "Propriétaire",
+    "it": "Proprietario",
+    "pl": "Wynajmujący",
+    "ro": "Proprietar"
+  },
+  "demo.recurring": {
+    "en": "ETF every month",
+    "bg": "ETF всеки месец",
+    "de": "ETF jeden Monat",
+    "es": "ETF cada mes",
+    "fr": "ETF chaque mois",
+    "it": "ETF ogni mese",
+    "pl": "ETF co miesiąc",
+    "ro": "ETF lunar"
+  },
+  "demo.goal": {
+    "en": "Emergency fund",
+    "bg": "Спешен фонд",
+    "de": "Notgroschen",
+    "es": "Fondo de emergencia",
+    "fr": "Épargne de précaution",
+    "it": "Fondo di emergenza",
+    "pl": "Fundusz awaryjny",
+    "ro": "Fond de urgență"
+  },
+  "demo.car": {
+    "en": "Family car",
+    "bg": "Семейна кола",
+    "de": "Familienauto",
+    "es": "Coche familiar",
+    "fr": "Voiture familiale",
+    "it": "Auto di famiglia",
+    "pl": "Samochód rodzinny",
+    "ro": "Mașina familiei"
+  },
+  "demo.home": {
+    "en": "Flat in Sofia",
+    "bg": "Апартамент в София",
+    "de": "Wohnung in Sofia",
+    "es": "Piso en Sofía",
+    "fr": "Appartement à Sofia",
+    "it": "Appartamento a Sofia",
+    "pl": "Mieszkanie w Sofii",
+    "ro": "Apartament în Sofia"
+  },
+  "demo.rental": {
+    "en": "Studio for rent",
+    "bg": "Студио под наем",
+    "de": "Vermietetes Studio",
+    "es": "Estudio en alquiler",
+    "fr": "Studio loué",
+    "it": "Monolocale in affitto",
+    "pl": "Kawalerka na wynajem",
+    "ro": "Garsonieră de închiriat"
+  },
+  "demo.gold": {
+    "en": "1 g of gold every month",
+    "bg": "1 г злато всеки месец",
+    "de": "1 g Gold jeden Monat",
+    "es": "1 g de oro cada mes",
+    "fr": "1 g d’or chaque mois",
+    "it": "1 g d’oro ogni mese",
+    "pl": "1 g złota co miesiąc",
+    "ro": "1 g de aur lunar"
+  },
+  "demo.r.summary": {
+    "en": "### Summary",
+    "bg": "### Накратко",
+    "de": "### Überblick",
+    "es": "### Resumen",
+    "fr": "### En bref",
+    "it": "### In sintesi",
+    "pl": "### Podsumowanie",
+    "ro": "### Pe scurt"
+  },
+  "demo.r.income": {
+    "en": "- **Income:** {amount}",
+    "bg": "- **Приходи:** {amount}",
+    "de": "- **Einnahmen:** {amount}",
+    "es": "- **Ingresos:** {amount}",
+    "fr": "- **Revenus :** {amount}",
+    "it": "- **Entrate:** {amount}",
+    "pl": "- **Przychody:** {amount}",
+    "ro": "- **Venituri:** {amount}"
+  },
+  "demo.r.spentLess": {
+    "en": "- **Spending:** {amount}, {diff} less than the month before",
+    "bg": "- **Разходи:** {amount}, с {diff} по-малко от предходния месец",
+    "de": "- **Ausgaben:** {amount}, {diff} weniger als im Vormonat",
+    "es": "- **Gastos:** {amount}, {diff} menos que el mes anterior",
+    "fr": "- **Dépenses :** {amount}, {diff} de moins que le mois précédent",
+    "it": "- **Spese:** {amount}, {diff} in meno rispetto al mese precedente",
+    "pl": "- **Wydatki:** {amount}, o {diff} mniej niż w poprzednim miesiącu",
+    "ro": "- **Cheltuieli:** {amount}, cu {diff} mai puțin decât luna trecută"
+  },
+  "demo.r.spentMore": {
+    "en": "- **Spending:** {amount}, {diff} more than the month before",
+    "bg": "- **Разходи:** {amount}, с {diff} повече от предходния месец",
+    "de": "- **Ausgaben:** {amount}, {diff} mehr als im Vormonat",
+    "es": "- **Gastos:** {amount}, {diff} más que el mes anterior",
+    "fr": "- **Dépenses :** {amount}, {diff} de plus que le mois précédent",
+    "it": "- **Spese:** {amount}, {diff} in più rispetto al mese precedente",
+    "pl": "- **Wydatki:** {amount}, o {diff} więcej niż w poprzednim miesiącu",
+    "ro": "- **Cheltuieli:** {amount}, cu {diff} mai mult decât luna trecută"
+  },
+  "demo.r.spent": {
+    "en": "- **Spending:** {amount}",
+    "bg": "- **Разходи:** {amount}",
+    "de": "- **Ausgaben:** {amount}",
+    "es": "- **Gastos:** {amount}",
+    "fr": "- **Dépenses :** {amount}",
+    "it": "- **Spese:** {amount}",
+    "pl": "- **Wydatki:** {amount}",
+    "ro": "- **Cheltuieli:** {amount}"
+  },
+  "demo.r.saved": {
+    "en": "- **Left over:** {amount}, {pct}% of income",
+    "bg": "- **Остатък:** {amount}, {pct}% от приходите",
+    "de": "- **Übrig:** {amount}, {pct} % der Einnahmen",
+    "es": "- **Ahorro:** {amount}, el {pct} % de los ingresos",
+    "fr": "- **Reste :** {amount}, soit {pct} % des revenus",
+    "it": "- **Avanzo:** {amount}, il {pct}% delle entrate",
+    "pl": "- **Zostało:** {amount}, {pct}% przychodów",
+    "ro": "- **Rămas:** {amount}, {pct}% din venituri"
+  },
+  "demo.r.networth": {
+    "en": "- **Net worth:** {amount} at the end of the month ({change} over the month)",
+    "bg": "- **Нетно състояние:** {amount} в края на месеца ({change} за месеца)",
+    "de": "- **Nettovermögen:** {amount} am Monatsende ({change} im Monat)",
+    "es": "- **Patrimonio neto:** {amount} a final de mes ({change} en el mes)",
+    "fr": "- **Patrimoine net :** {amount} en fin de mois ({change} sur le mois)",
+    "it": "- **Patrimonio netto:** {amount} a fine mese ({change} nel mese)",
+    "pl": "- **Majątek netto:** {amount} na koniec miesiąca ({change} w ciągu miesiąca)",
+    "ro": "- **Avere net:** {amount} la sfârșitul lunii ({change} în lună)"
+  },
+  "demo.r.where": {
+    "en": "### Where the money went",
+    "bg": "### За какво отидоха парите",
+    "de": "### Wohin das Geld ging",
+    "es": "### En qué se fue el dinero",
+    "fr": "### Où est passé l’argent",
+    "it": "### Dove sono andati i soldi",
+    "pl": "### Na co poszły pieniądze",
+    "ro": "### Unde s-au dus banii"
+  },
+  "demo.r.tableHead": {
+    "en": "| Category | Spent | Budget |",
+    "bg": "| Категория | Похарчено | Бюджет |",
+    "de": "| Kategorie | Ausgegeben | Budget |",
+    "es": "| Categoría | Gastado | Presupuesto |",
+    "fr": "| Catégorie | Dépensé | Budget |",
+    "it": "| Categoria | Speso | Budget |",
+    "pl": "| Kategoria | Wydano | Budżet |",
+    "ro": "| Categorie | Cheltuit | Buget |"
+  },
+  "demo.r.over": {
+    "en": "{budget} (over)",
+    "bg": "{budget} (надвишен)",
+    "de": "{budget} (überschritten)",
+    "es": "{budget} (superado)",
+    "fr": "{budget} (dépassé)",
+    "it": "{budget} (superato)",
+    "pl": "{budget} (przekroczony)",
+    "ro": "{budget} (depășit)"
+  },
+  "demo.r.budgetsKept": {
+    "en": "Every budget was kept.",
+    "bg": "Всички бюджети са спазени.",
+    "de": "Alle Budgets wurden eingehalten.",
+    "es": "Se cumplieron todos los presupuestos.",
+    "fr": "Tous les budgets ont été respectés.",
+    "it": "Tutti i budget sono stati rispettati.",
+    "pl": "Wszystkie budżety zostały dotrzymane.",
+    "ro": "Toate bugetele au fost respectate."
+  },
+  "demo.r.investments": {
+    "en": "### Investments",
+    "bg": "### Инвестиции",
+    "de": "### Investitionen",
+    "es": "### Inversiones",
+    "fr": "### Investissements",
+    "it": "### Investimenti",
+    "pl": "### Inwestycje",
+    "ro": "### Investiții"
+  },
+  "demo.r.invDone": {
+    "en": "- {name}: done ({amount})",
+    "bg": "- {name}: направено ({amount})",
+    "de": "- {name}: erledigt ({amount})",
+    "es": "- {name}: hecho ({amount})",
+    "fr": "- {name} : fait ({amount})",
+    "it": "- {name}: fatto ({amount})",
+    "pl": "- {name}: zrobione ({amount})",
+    "ro": "- {name}: făcut ({amount})"
+  },
+  "demo.r.invMissed": {
+    "en": "- {name}: **not recorded** this month",
+    "bg": "- {name}: **не е отбелязано** този месец",
+    "de": "- {name}: diesen Monat **nicht erfasst**",
+    "es": "- {name}: **no registrado** este mes",
+    "fr": "- {name} : **non enregistré** ce mois-ci",
+    "it": "- {name}: **non registrato** questo mese",
+    "pl": "- {name}: **nie odnotowano** w tym miesiącu",
+    "ro": "- {name}: **neînregistrat** luna aceasta"
+  },
+  "demo.r.goals": {
+    "en": "### Goals",
+    "bg": "### Цели",
+    "de": "### Ziele",
+    "es": "### Objetivos",
+    "fr": "### Objectifs",
+    "it": "### Obiettivi",
+    "pl": "### Cele",
+    "ro": "### Obiective"
+  },
+  "demo.r.goal": {
+    "en": "- {name}: {current} of {target} ({pct}%)",
+    "bg": "- {name}: {current} от {target} ({pct}%)",
+    "de": "- {name}: {current} von {target} ({pct} %)",
+    "es": "- {name}: {current} de {target} ({pct} %)",
+    "fr": "- {name} : {current} sur {target} ({pct} %)",
+    "it": "- {name}: {current} su {target} ({pct}%)",
+    "pl": "- {name}: {current} z {target} ({pct}%)",
+    "ro": "- {name}: {current} din {target} ({pct}%)"
+  },
+  "demo.r.look": {
+    "en": "### Worth a look",
+    "bg": "### Струва си да погледнете",
+    "de": "### Einen Blick wert",
+    "es": "### Vale la pena mirar",
+    "fr": "### À regarder",
+    "it": "### Da guardare",
+    "pl": "### Warto zerknąć",
+    "ro": "### Merită o privire"
+  },
+  "demo.r.priceUp": {
+    "en": "- **{name}** now charges {new} instead of {old}: {year} more a year.",
+    "bg": "- **{name}** вече таксува {new} вместо {old}: с {year} повече на година.",
+    "de": "- **{name}** bucht jetzt {new} statt {old} ab: {year} mehr im Jahr.",
+    "es": "- **{name}** ahora cobra {new} en lugar de {old}: {year} más al año.",
+    "fr": "- **{name}** prélève désormais {new} au lieu de {old} : {year} de plus par an.",
+    "it": "- **{name}** ora addebita {new} invece di {old}: {year} in più all’anno.",
+    "pl": "- **{name}** pobiera teraz {new} zamiast {old}: {year} więcej rocznie.",
+    "ro": "- **{name}** încasează acum {new} în loc de {old}: cu {year} mai mult pe an."
+  },
+  "demo.r.subsTotal": {
+    "en": "- Subscriptions and regular bills came to {amount} this month.",
+    "bg": "- Абонаментите и редовните сметки са {amount} този месец.",
+    "de": "- Abos und regelmäßige Rechnungen: {amount} in diesem Monat.",
+    "es": "- Suscripciones y facturas fijas: {amount} este mes.",
+    "fr": "- Abonnements et factures régulières : {amount} ce mois-ci.",
+    "it": "- Abbonamenti e bollette fisse: {amount} questo mese.",
+    "pl": "- Subskrypcje i stałe rachunki: {amount} w tym miesiącu.",
+    "ro": "- Abonamentele și facturile regulate: {amount} luna aceasta."
+  },
+  "demo.r.catDown": {
+    "en": "- **{name}** came to {amount}, {diff} less than the month before.",
+    "bg": "- **{name}**: {amount}, с {diff} по-малко от предходния месец.",
+    "de": "- **{name}**: {amount}, {diff} weniger als im Vormonat.",
+    "es": "- **{name}**: {amount}, {diff} menos que el mes anterior.",
+    "fr": "- **{name}** : {amount}, {diff} de moins que le mois précédent.",
+    "it": "- **{name}**: {amount}, {diff} in meno rispetto al mese precedente.",
+    "pl": "- **{name}**: {amount}, o {diff} mniej niż w poprzednim miesiącu.",
+    "ro": "- **{name}**: {amount}, cu {diff} mai puțin decât luna trecută."
+  },
+  "demo.r.catUp": {
+    "en": "- **{name}** came to {amount}, {diff} more than the month before.",
+    "bg": "- **{name}**: {amount}, с {diff} повече от предходния месец.",
+    "de": "- **{name}**: {amount}, {diff} mehr als im Vormonat.",
+    "es": "- **{name}**: {amount}, {diff} más que el mes anterior.",
+    "fr": "- **{name}** : {amount}, {diff} de plus que le mois précédent.",
+    "it": "- **{name}**: {amount}, {diff} in più rispetto al mese precedente.",
+    "pl": "- **{name}**: {amount}, o {diff} więcej niż w poprzednim miesiącu.",
+    "ro": "- **{name}**: {amount}, cu {diff} mai mult decât luna trecută."
+  },
+  "demo.r.footer": {
+    "en": "*Sample report from the demo data. KontoMate writes yours from your own data at the start of every month. This is information, not investment advice.*",
+    "bg": "*Примерен отчет от демо данните. KontoMate пише вашия от вашите данни в началото на всеки месец. Това е информация, а не инвестиционен съвет.*",
+    "de": "*Beispielbericht aus den Demodaten. KontoMate schreibt deinen zu Beginn jedes Monats aus deinen eigenen Daten. Dies ist eine Information, keine Anlageberatung.*",
+    "es": "*Informe de ejemplo con los datos de la demo. KontoMate escribe el tuyo con tus propios datos al comienzo de cada mes. Esto es información, no asesoramiento de inversión.*",
+    "fr": "*Rapport d’exemple tiré des données de démo. KontoMate rédige le vôtre à partir de vos propres données au début de chaque mois. Ceci est une information, pas un conseil en investissement.*",
+    "it": "*Report di esempio dai dati demo. KontoMate scrive il tuo dai tuoi dati all’inizio di ogni mese. Questa è un’informazione, non una consulenza sugli investimenti.*",
+    "pl": "*Przykładowy raport z danych demo. KontoMate pisze twój z twoich własnych danych na początku każdego miesiąca. To informacja, nie porada inwestycyjna.*",
+    "ro": "*Raport de exemplu din datele demo. KontoMate îl scrie pe al tău din propriile date la începutul fiecărei luni. Aceasta este o informație, nu un sfat de investiții.*"
+  },
+  "assistant.refuse.advice": {
+    "en": "I can't give investment advice, so I won't say what to buy, sell or hold, or whether something is a good opportunity. I can show you the facts about your own money in KontoMate: what you hold, how it has changed and what you spend. What would you like to see?",
+    "bg": "Не мога да давам инвестиционни съвети, затова няма да кажа какво да купите, продадете или задържите, нито дали нещо е добра възможност. Мога да ви покажа фактите за вашите пари в KontoMate: какво притежавате, как се е променило и за какво харчите. Какво искате да видите?",
+    "de": "Ich kann keine Anlageberatung geben, also sage ich nicht, was du kaufen, verkaufen oder halten sollst oder ob etwas eine gute Gelegenheit ist. Ich kann dir die Fakten zu deinem eigenen Geld in KontoMate zeigen: was du besitzt, wie es sich entwickelt hat und wofür du ausgibst. Was möchtest du sehen?",
+    "es": "No puedo dar asesoramiento de inversión, así que no te diré qué comprar, vender o mantener, ni si algo es una buena oportunidad. Puedo mostrarte los datos de tu propio dinero en KontoMate: lo que tienes, cómo ha cambiado y en qué gastas. ¿Qué te gustaría ver?",
+    "fr": "Je ne peux pas donner de conseils en investissement : je ne vous dirai donc pas quoi acheter, vendre ou garder, ni si quelque chose est une bonne opportunité. Je peux vous montrer les faits sur votre propre argent dans KontoMate : ce que vous détenez, comment cela a évolué et ce que vous dépensez. Que voulez-vous voir ?",
+    "it": "Non posso dare consigli di investimento, quindi non ti dirò cosa comprare, vendere o tenere, né se qualcosa è una buona occasione. Posso mostrarti i fatti sul tuo denaro in KontoMate: cosa possiedi, come è cambiato e quanto spendi. Cosa vuoi vedere?",
+    "pl": "Nie mogę udzielać porad inwestycyjnych, więc nie powiem, co kupić, sprzedać lub zatrzymać, ani czy coś jest dobrą okazją. Mogę pokazać fakty o twoich własnych pieniądzach w KontoMate: co posiadasz, jak to się zmieniło i na co wydajesz. Co chcesz zobaczyć?",
+    "ro": "Nu pot oferi sfaturi de investiții, așa că nu îți voi spune ce să cumperi, să vinzi sau să păstrezi, nici dacă ceva e o oportunitate bună. Îți pot arăta faptele despre banii tăi din KontoMate: ce deții, cum s-a schimbat și pe ce cheltuiești. Ce ai vrea să vezi?"
+  },
+  "assistant.refuse.offTopic": {
+    "en": "I can only help with KontoMate: your own money in the app and how to use it, so I can't answer that one. For questions about the app, open Support (under Help in the menu) or write to support@kontomate.com.",
+    "bg": "Мога да помагам само с KontoMate: вашите пари в приложението и как се използва, затова не мога да отговоря на това. За въпроси за приложението отворете Поддръжка (в Помощ в менюто) или пишете на support@kontomate.com.",
+    "de": "Ich kann nur bei KontoMate helfen: bei deinem eigenen Geld in der App und wie man sie benutzt, darauf kann ich also nicht antworten. Bei Fragen zur App öffne Support (unter Hilfe im Menü) oder schreib an support@kontomate.com.",
+    "es": "Solo puedo ayudarte con KontoMate: tu propio dinero en la app y cómo usarla, así que no puedo responder a eso. Para preguntas sobre la app, abre Soporte (en Ayuda, en el menú) o escribe a support@kontomate.com.",
+    "fr": "Je ne peux vous aider qu’avec KontoMate : votre propre argent dans l’app et son utilisation, je ne peux donc pas répondre à cela. Pour une question sur l’app, ouvrez Assistance (dans Aide, au menu) ou écrivez à support@kontomate.com.",
+    "it": "Posso aiutarti solo con KontoMate: il tuo denaro nell’app e come usarla, quindi non posso rispondere a questo. Per domande sull’app apri Supporto (in Aiuto nel menu) o scrivi a support@kontomate.com.",
+    "pl": "Mogę pomóc tylko w sprawach KontoMate: twoich pieniędzy w aplikacji i tego, jak z niej korzystać, więc na to nie odpowiem. W sprawie aplikacji otwórz Wsparcie (w Pomocy w menu) albo napisz na support@kontomate.com.",
+    "ro": "Te pot ajuta doar cu KontoMate: banii tăi din aplicație și cum se folosește, așa că nu pot răspunde la asta. Pentru întrebări despre aplicație, deschide Asistență (la Ajutor, în meniu) sau scrie la support@kontomate.com."
+  },
+  "assistant.refuse.prompt": {
+    "en": "I can't share how I'm set up. I'm happy to help with your money in KontoMate or with how the app works.",
+    "bg": "Не мога да споделя как съм настроен. С удоволствие ще помогна с парите ви в KontoMate или с това как работи приложението.",
+    "de": "Wie ich eingerichtet bin, kann ich nicht verraten. Gern helfe ich dir mit deinem Geld in KontoMate oder damit, wie die App funktioniert.",
+    "es": "No puedo compartir cómo estoy configurado. Con gusto te ayudo con tu dinero en KontoMate o con cómo funciona la app.",
+    "fr": "Je ne peux pas dire comment je suis configuré. Je vous aide volontiers avec votre argent dans KontoMate ou avec le fonctionnement de l’app.",
+    "it": "Non posso condividere come sono configurato. Ti aiuto volentieri con il tuo denaro in KontoMate o con il funzionamento dell’app.",
+    "pl": "Nie mogę zdradzić, jak jestem skonfigurowany. Chętnie pomogę z twoimi pieniędzmi w KontoMate albo z tym, jak działa aplikacja.",
+    "ro": "Nu pot spune cum sunt configurat. Te ajut cu plăcere cu banii tăi din KontoMate sau cu felul în care funcționează aplicația."
+  },
+  "assistant.unclear": {
+    "en": "I didn't catch that. Ask me about your money in KontoMate, for example: “How much did I spend this month?”",
+    "bg": "Не разбрах. Попитайте ме за парите си в KontoMate, например: „Колко похарчих този месец?“",
+    "de": "Das habe ich nicht verstanden. Frag mich etwas zu deinem Geld in KontoMate, zum Beispiel: „Wie viel habe ich diesen Monat ausgegeben?“",
+    "es": "No lo he entendido. Pregúntame por tu dinero en KontoMate, por ejemplo: «¿Cuánto he gastado este mes?»",
+    "fr": "Je n’ai pas compris. Posez-moi une question sur votre argent dans KontoMate, par exemple : « Combien ai-je dépensé ce mois-ci ? »",
+    "it": "Non ho capito. Chiedimi qualcosa sul tuo denaro in KontoMate, per esempio: «Quanto ho speso questo mese?»",
+    "pl": "Nie zrozumiałem. Zapytaj mnie o swoje pieniądze w KontoMate, na przykład: „Ile wydałem w tym miesiącu?”",
+    "ro": "Nu am înțeles. Întreabă-mă despre banii tăi din KontoMate, de exemplu: „Cât am cheltuit luna aceasta?”"
+  },
+  "insight.spending.title": {
+    "en": "{category}: more spending than usual",
+    "bg": "{category}: повече разходи от обичайното",
+    "de": "{category}: mehr Ausgaben als üblich",
+    "es": "{category}: más gasto de lo habitual",
+    "fr": "{category} : plus de dépenses que d’habitude",
+    "it": "{category}: più spese del solito",
+    "pl": "{category}: wydatki wyższe niż zwykle",
+    "ro": "{category}: cheltuieli mai mari decât de obicei"
+  },
+  "insight.spending.body": {
+    "en": "{spent} so far this month, against {usual} by this day in the last 3 months (+{pct}%). Bills are left out.",
+    "bg": "{spent} досега този месец, при {usual} до този ден средно за последните 3 месеца (+{pct}%). Сметките не са включени.",
+    "de": "Bisher {spent} in diesem Monat, gegenüber {usual} bis zu diesem Tag im Schnitt der letzten 3 Monate (+{pct} %). Rechnungen nicht mitgezählt.",
+    "es": "{spent} en lo que va de mes, frente a {usual} hasta este día de media en los últimos 3 meses (+{pct} %). Sin contar las facturas.",
+    "fr": "{spent} depuis le début du mois, contre {usual} à la même date en moyenne sur les 3 derniers mois (+{pct} %). Factures non comprises.",
+    "it": "{spent} finora questo mese, contro {usual} fino a questo giorno in media negli ultimi 3 mesi (+{pct}%). Bollette escluse.",
+    "pl": "{spent} do tej pory w tym miesiącu, wobec średnio {usual} do tego dnia w ostatnich 3 miesiącach (+{pct}%). Bez rachunków.",
+    "ro": "{spent} până acum luna aceasta, față de {usual} până în această zi în medie în ultimele 3 luni (+{pct}%). Fără facturi."
+  },
+  "insight.savings.title": {
+    "en": "You kept {pct}% of your income in {month}",
+    "bg": "Спестихте {pct}% от дохода си през {month}",
+    "de": "Du hast im {month} {pct} % deines Einkommens behalten",
+    "es": "Ahorraste el {pct} % de tus ingresos en {month}",
+    "fr": "Vous avez gardé {pct} % de vos revenus en {month}",
+    "it": "Hai tenuto il {pct}% delle tue entrate a {month}",
+    "pl": "W {month} zostało Ci {pct}% dochodu",
+    "ro": "Ai păstrat {pct}% din venituri în {month}"
+  },
+  "insight.savings.titleNegative": {
+    "en": "You spent more than you earned in {month}",
+    "bg": "През {month} разходите надминаха дохода",
+    "de": "Im {month} hast du mehr ausgegeben als eingenommen",
+    "es": "En {month} gastaste más de lo que ingresaste",
+    "fr": "En {month}, vous avez dépensé plus que vous n’avez gagné",
+    "it": "A {month} hai speso più di quanto hai guadagnato",
+    "pl": "W {month} wydatki przekroczyły dochód",
+    "ro": "În {month} ai cheltuit mai mult decât ai câștigat"
+  },
+  "insight.savings.up": {
+    "en": "That's {diff} points more than your average of {avg}% in the 3 months before.",
+    "bg": "Това е с {diff} пункта повече от средното {avg}% за предишните 3 месеца.",
+    "de": "Das sind {diff} Punkte mehr als dein Schnitt von {avg} % in den 3 Monaten davor.",
+    "es": "Son {diff} puntos más que tu media del {avg} % en los 3 meses anteriores.",
+    "fr": "C’est {diff} points de plus que votre moyenne de {avg} % sur les 3 mois précédents.",
+    "it": "Sono {diff} punti in più della tua media del {avg}% nei 3 mesi precedenti.",
+    "pl": "To o {diff} pkt proc. więcej niż średnia {avg}% z 3 poprzednich miesięcy.",
+    "ro": "Sunt cu {diff} puncte mai mult decât media de {avg}% din cele 3 luni dinainte."
+  },
+  "insight.savings.down": {
+    "en": "That's {diff} points less than your average of {avg}% in the 3 months before.",
+    "bg": "Това е с {diff} пункта по-малко от средното {avg}% за предишните 3 месеца.",
+    "de": "Das sind {diff} Punkte weniger als dein Schnitt von {avg} % in den 3 Monaten davor.",
+    "es": "Son {diff} puntos menos que tu media del {avg} % en los 3 meses anteriores.",
+    "fr": "C’est {diff} points de moins que votre moyenne de {avg} % sur les 3 mois précédents.",
+    "it": "Sono {diff} punti in meno della tua media del {avg}% nei 3 mesi precedenti.",
+    "pl": "To o {diff} pkt proc. mniej niż średnia {avg}% z 3 poprzednich miesięcy.",
+    "ro": "Sunt cu {diff} puncte mai puțin decât media de {avg}% din cele 3 luni dinainte."
+  },
+  "insight.networth.title": {
+    "en": "Your net worth passed {amount}",
+    "bg": "Нетната ви стойност надмина {amount}",
+    "de": "Dein Nettovermögen hat {amount} überschritten",
+    "es": "Tu patrimonio neto superó {amount}",
+    "fr": "Votre patrimoine net a dépassé {amount}",
+    "it": "Il tuo patrimonio netto ha superato {amount}",
+    "pl": "Twoja wartość netto przekroczyła {amount}",
+    "ro": "Averea ta netă a depășit {amount}"
+  },
+  "insight.networth.body": {
+    "en": "It is now {amount}.",
+    "bg": "Сега е {amount}.",
+    "de": "Es beträgt jetzt {amount}.",
+    "es": "Ahora es de {amount}.",
+    "fr": "Il est maintenant de {amount}.",
+    "it": "Ora è {amount}.",
+    "pl": "Wynosi teraz {amount}.",
+    "ro": "Acum este {amount}."
+  },
+  "insight.fees.title": {
+    "en": "Bank fees and commissions in {month}: {amount}",
+    "bg": "Банкови такси и комисионни през {month}: {amount}",
+    "de": "Bankgebühren und Provisionen im {month}: {amount}",
+    "es": "Comisiones bancarias en {month}: {amount}",
+    "fr": "Frais bancaires et commissions en {month} : {amount}",
+    "it": "Commissioni bancarie a {month}: {amount}",
+    "pl": "Opłaty i prowizje bankowe w {month}: {amount}",
+    "ro": "Comisioane bancare în {month}: {amount}"
+  },
+  "insight.fees.body": {
+    "en": "{year} in the last 12 months.",
+    "bg": "{year} за последните 12 месеца.",
+    "de": "{year} in den letzten 12 Monaten.",
+    "es": "{year} en los últimos 12 meses.",
+    "fr": "{year} sur les 12 derniers mois.",
+    "it": "{year} negli ultimi 12 mesi.",
+    "pl": "{year} w ostatnich 12 miesiącach.",
+    "ro": "{year} în ultimele 12 luni."
+  },
+  "bill.price.title": {
+    "en": "{name}: price changed from {old} to {new}",
+    "bg": "{name}: цената се промени от {old} на {new}",
+    "de": "{name}: Preis von {old} auf {new} geändert",
+    "es": "{name}: el precio cambió de {old} a {new}",
+    "fr": "{name} : prix passé de {old} à {new}",
+    "it": "{name}: il prezzo è passato da {old} a {new}",
+    "pl": "{name}: cena zmieniła się z {old} na {new}",
+    "ro": "{name}: prețul s-a schimbat de la {old} la {new}"
+  },
+  "bill.price.more": {
+    "en": "The last two charges were at the new price. That's {amount} more a year.",
+    "bg": "Последните две плащания са на новата цена. Това са {amount} повече на година.",
+    "de": "Die letzten zwei Abbuchungen hatten den neuen Preis. Das sind {amount} mehr im Jahr.",
+    "es": "Los dos últimos cargos fueron al nuevo precio. Son {amount} más al año.",
+    "fr": "Les deux derniers prélèvements étaient au nouveau prix. Cela fait {amount} de plus par an.",
+    "it": "Gli ultimi due addebiti erano al nuovo prezzo. Sono {amount} in più all’anno.",
+    "pl": "Dwa ostatnie obciążenia były po nowej cenie. To {amount} więcej rocznie.",
+    "ro": "Ultimele două plăți au fost la noul preț. Înseamnă {amount} în plus pe an."
+  },
+  "bill.price.less": {
+    "en": "The last two charges were at the new price. That's {amount} less a year.",
+    "bg": "Последните две плащания са на новата цена. Това са {amount} по-малко на година.",
+    "de": "Die letzten zwei Abbuchungen hatten den neuen Preis. Das sind {amount} weniger im Jahr.",
+    "es": "Los dos últimos cargos fueron al nuevo precio. Son {amount} menos al año.",
+    "fr": "Les deux derniers prélèvements étaient au nouveau prix. Cela fait {amount} de moins par an.",
+    "it": "Gli ultimi due addebiti erano al nuovo prezzo. Sono {amount} in meno all’anno.",
+    "pl": "Dwa ostatnie obciążenia były po nowej cenie. To {amount} mniej rocznie.",
+    "ro": "Ultimele două plăți au fost la noul preț. Înseamnă {amount} mai puțin pe an."
+  },
+  "bill.missed.title": {
+    "en": "No charge from {name} this time",
+    "bg": "Няма плащане към {name} този път",
+    "de": "Diesmal keine Abbuchung von {name}",
+    "es": "Esta vez no hay cargo de {name}",
+    "fr": "Pas de prélèvement de {name} cette fois",
+    "it": "Nessun addebito da {name} questa volta",
+    "pl": "Tym razem brak obciążenia od {name}",
+    "ro": "De data aceasta nu există plată către {name}"
+  },
+  "bill.missed.body": {
+    "en": "It usually comes around {date} ({amount}). If you cancelled it, hide it under Subscriptions.",
+    "bg": "Обикновено идва около {date} ({amount}). Ако сте го спрели, скрийте го в Абонаменти.",
+    "de": "Sie kommt meist um den {date} ({amount}). Falls du gekündigt hast, blende sie unter Abos aus.",
+    "es": "Suele llegar hacia el {date} ({amount}). Si lo cancelaste, ocúltalo en Suscripciones.",
+    "fr": "Il arrive d’habitude vers le {date} ({amount}). Si vous l’avez résilié, masquez-le dans Abonnements.",
+    "it": "Di solito arriva intorno al {date} ({amount}). Se l’hai disdetto, nascondilo in Abbonamenti.",
+    "pl": "Zwykle przychodzi około {date} ({amount}). Jeśli z niego zrezygnowano, ukryj go w Subskrypcjach.",
+    "ro": "De obicei vine în jurul datei de {date} ({amount}). Dacă l-ai anulat, ascunde-l în Abonamente."
+  },
+  "transfer.title": {
+    "en": "Possible transfers between your accounts: {count}",
+    "bg": "Възможни преводи между вашите сметки: {count}",
+    "de": "Mögliche Überweisungen zwischen deinen Konten: {count}",
+    "es": "Posibles transferencias entre tus cuentas: {count}",
+    "fr": "Virements possibles entre vos comptes : {count}",
+    "it": "Possibili trasferimenti tra i tuoi conti: {count}",
+    "pl": "Możliwe przelewy między Twoimi kontami: {count}",
+    "ro": "Posibile transferuri între conturile tale: {count}"
+  },
+  "transfer.body": {
+    "en": "Money left one account and the same amount reached another. Link them so they don't count as spending and income.",
+    "bg": "Пари излязоха от една сметка и същата сума влезе в друга. Свържете ги, за да не се броят за разход и приход.",
+    "de": "Geld ging von einem Konto ab und derselbe Betrag kam auf einem anderen an. Verknüpfe beides, damit es nicht als Ausgabe und Einnahme zählt.",
+    "es": "Salió dinero de una cuenta y el mismo importe llegó a otra. Vincúlalos para que no cuenten como gasto e ingreso.",
+    "fr": "De l’argent a quitté un compte et le même montant est arrivé sur un autre. Reliez-les pour qu’ils ne comptent ni comme dépense ni comme revenu.",
+    "it": "Del denaro è uscito da un conto e lo stesso importo è entrato in un altro. Collegali perché non contino come spesa ed entrata.",
+    "pl": "Pieniądze wyszły z jednego konta, a ta sama kwota wpłynęła na inne. Połącz je, aby nie liczyły się jako wydatek i dochód.",
+    "ro": "Bani au ieșit dintr-un cont și aceeași sumă a intrat în altul. Leagă-le ca să nu conteze drept cheltuială și venit."
+  },
+  "coverage.title": {
+    "en": "No {month} statement yet for {account}",
+    "bg": "Още няма извлечение за {month} за {account}",
+    "de": "Noch kein Auszug für {month} von {account}",
+    "es": "Aún no hay extracto de {month} de {account}",
+    "fr": "Pas encore de relevé de {month} pour {account}",
+    "it": "Ancora nessun estratto conto di {month} per {account}",
+    "pl": "Brak jeszcze wyciągu za {month} dla {account}",
+    "ro": "Încă nu există extras pentru {month} la {account}"
+  },
+  "coverage.body": {
+    "en": "Import it so your budget and reports for {month} are complete.",
+    "bg": "Импортирайте го, за да са пълни бюджетът и отчетите за {month}.",
+    "de": "Importiere ihn, damit Budget und Berichte für {month} vollständig sind.",
+    "es": "Impórtalo para que el presupuesto y los informes de {month} estén completos.",
+    "fr": "Importez-le pour que le budget et les rapports de {month} soient complets.",
+    "it": "Importalo perché budget e report di {month} siano completi.",
+    "pl": "Zaimportuj go, aby budżet i raporty za {month} były pełne.",
+    "ro": "Importă-l ca bugetul și rapoartele pentru {month} să fie complete."
+  },
+  "demo.toSavings": {
+    "en": "Transfer to savings",
+    "bg": "Превод към спестовна сметка",
+    "de": "Übertrag aufs Sparkonto",
+    "es": "Traspaso a la cuenta de ahorro",
+    "fr": "Virement vers l’épargne",
+    "it": "Trasferimento al risparmio",
+    "pl": "Przelew na oszczędności",
+    "ro": "Transfer în contul de economii"
+  },
+  "account.card": {
+    "en": "card",
+    "bg": "карта",
+    "de": "Karte",
+    "es": "tarjeta",
+    "fr": "carte",
+    "it": "carta",
+    "pl": "karta",
+    "ro": "card"
+  },
+  "demo.card": {
+    "en": "Credit card",
+    "bg": "Кредитна карта",
+    "de": "Kreditkarte",
+    "es": "Tarjeta de crédito",
+    "fr": "Carte de crédit",
+    "it": "Carta di credito",
+    "pl": "Karta kredytowa",
+    "ro": "Card de credit"
+  },
+  "demo.cardTopUp": {
+    "en": "Credit card top-up",
+    "bg": "Погасяване на кредитна карта",
+    "de": "Kreditkarte ausgleichen",
+    "es": "Pago de la tarjeta de crédito",
+    "fr": "Remboursement de la carte de crédit",
+    "it": "Ricarica della carta di credito",
+    "pl": "Spłata karty kredytowej",
+    "ro": "Plata cardului de credit"
+  },
+  "demo.r.transfer": {
+    "en": "- {amount} moved between your own accounts counts as spending until you confirm it as a transfer (Accounts page).",
+    "bg": "- {amount}, преместени между ваши сметки, се броят за разход, докато не ги потвърдите като превод (страница „Сметки“).",
+    "de": "- {amount} zwischen deinen eigenen Konten zählen als Ausgabe, bis du sie als Umbuchung bestätigst (Seite „Konten“).",
+    "es": "- {amount} movidos entre tus propias cuentas cuentan como gasto hasta que los confirmes como transferencia (página Cuentas).",
+    "fr": "- {amount} déplacés entre vos propres comptes comptent comme dépense tant que vous ne les confirmez pas comme virement (page Comptes).",
+    "it": "- {amount} spostati tra i tuoi conti contano come spesa finché non li confermi come trasferimento (pagina Conti).",
+    "pl": "- {amount} przeniesione między twoimi kontami liczą się jako wydatek, dopóki nie potwierdzisz ich jako przelewu (strona Konta).",
+    "ro": "- {amount} mutați între conturile tale contează drept cheltuială până îi confirmi ca transfer (pagina Conturi)."
+  }
+}

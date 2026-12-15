@@ -1,0 +1,4 @@
+# Normalise line endings (Windows checkouts used to mix CRLF/LF)
+* text=auto eol=lf
+*.ico binary
+*.png binary

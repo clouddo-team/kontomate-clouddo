@@ -1,0 +1,14 @@
+# Cloudflare Pages response headers for static assets.
+# frame-ancestors only works as a real header (browsers ignore it in a <meta> CSP).
+# microphone/camera are allowed for this site only (voice messages, receipt photos).
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The service worker must never be cached, or updates never reach installed apps.
+/sw.js
+  Cache-Control: no-cache

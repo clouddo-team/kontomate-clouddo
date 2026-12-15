@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in KontoMate doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never paste real statements, account numbers, keys or screenshots that show your money.** Reproduce it in the online demo (https://demo.kontomate.com) if you can."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: KontoMate version
+      description: Settings → Updates, or the bottom of the menu.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [Windows, macOS (Apple Silicon), macOS (Intel), Linux (AppImage), Linux (.deb), From source]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or log
+      description: The text of an error, if one was shown. Check it for personal data first.
+      render: text

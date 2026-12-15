@@ -1,0 +1,118 @@
+/**
+ * Where KontoMate keeps its files, and moving them (Settings → Your data → Move).
+ *
+ * The desktop app starts from a base folder (Electron's userData, which also holds Chromium's own cache). When the
+ * user moved the data, that base folder holds only `location.json` = { dir, from? } pointing at the new folder; the app
+ * and the MCP bridge both follow it (resolveAppDir), so AI-app setups made before the move keep working.
+ *
+ * A move copies KontoMate's own files (never Chromium's) while the database is closed, checks every file arrived with
+ * its size, then writes the pointer. The old copies are deleted only after the app started from the new folder
+ * (finishMove), so a failed copy or a crash never loses data.
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+/** KontoMate's own files and folders in an app folder. */
+export const APP_FILES = [
+  "data", "backups", "logs", "token", "version", "jobs.json", "ai.json", "connections.json", "lock.json", "restore.json",
+];
+const POINTER = "location.json";
+
+interface Pointer { dir: string; from?: string }
+
+function readPointer(base: string): Pointer | null {
+  try {
+    const p = JSON.parse(fs.readFileSync(path.join(base, POINTER), "utf8")) as Pointer;
+    return typeof p.dir === "string" && p.dir ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The folder that holds the data: the base folder, or where location.json points. */
+export function resolveAppDir(base: string): string {
+  const p = readPointer(base);
+  return p ? path.resolve(p.dir) : base;
+}
+
+export const same = (a: string, b: string) => {
+  const n = (x: string) => path.resolve(x).replace(/[\\/]+$/, "");
+  return process.platform === "win32" || process.platform === "darwin" ? n(a).toLowerCase() === n(b).toLowerCase() : n(a) === n(b);
+};
+
+/**
+ * Checks a target for a move: not the current folder, not inside it, and empty (or missing).
+ * Throws an error code for the UI (`move_same`, `move_inside`, `move_not_empty`).
+ */
+export function checkMoveTarget(current: string, target: string, base?: string): void {
+  if (same(current, target)) throw new Error("move_same");
+  const rel = path.relative(path.resolve(current), path.resolve(target));
+  if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) throw new Error("move_inside");
+  if (!fs.existsSync(target)) return;
+  // The default place also holds the system's own files for the app: there only KontoMate's files must be absent.
+  const names = fs.readdirSync(target).filter((n) => n !== POINTER);
+  const busy = base && same(target, base) ? names.some((n) => APP_FILES.includes(n)) : names.length > 0;
+  if (busy) throw new Error("move_not_empty");
+}
+
+function sizes(dir: string, rel = ""): Map<string, number> {
+  const out = new Map<string, number>();
+  const full = path.join(dir, rel);
+  if (!fs.existsSync(full)) return out;
+  const st = fs.statSync(full);
+  if (st.isFile()) out.set(rel, st.size);
+  else for (const n of fs.readdirSync(full)) for (const [k, v] of sizes(dir, path.join(rel, n))) out.set(k, v);
+  return out;
+}
+
+/**
+ * Copies the app files from `current` to `target` (database closed!) and points `base` at the target.
+ * Moving back to the base folder itself removes the pointer instead.
+ */
+export function moveAppDir(base: string, current: string, target: string): void {
+  checkMoveTarget(current, target, base);
+  fs.mkdirSync(target, { recursive: true });
+  try {
+    for (const name of APP_FILES) {
+      const from = path.join(current, name);
+      if (fs.existsSync(from)) fs.cpSync(from, path.join(target, name), { recursive: true });
+    }
+    for (const name of APP_FILES) {
+      const a = sizes(current, name), b = sizes(target, name);
+      for (const [k, v] of a) if (b.get(k) !== v) throw new Error("move_copy_failed");
+    }
+  } catch (e) {
+    for (const name of APP_FILES) fs.rmSync(path.join(target, name), { recursive: true, force: true });
+    throw e instanceof Error && e.message.startsWith("move_") ? e : new Error("move_copy_failed");
+  }
+  // Back to the default place too: { dir: base } until the next start cleans up the old folder.
+  fs.writeFileSync(path.join(base, POINTER), JSON.stringify({ dir: path.resolve(target), from: current }));
+}
+
+/** After a start from the new folder: deletes the old copies and forgets where they were. */
+export function finishMove(base: string, log: (m: string) => void = () => {}): void {
+  const p = readPointer(base);
+  if (!p?.from) return;
+  const dir = path.resolve(p.dir);
+  if (!same(p.from, dir)) {
+    for (const name of APP_FILES) {
+      if (same(p.from, base) && name === POINTER) continue;
+      fs.rmSync(path.join(p.from, name), { recursive: true, force: true });
+    }
+    log(`data moved from ${p.from} to ${dir}; old copy removed`);
+  }
+  if (same(dir, base)) fs.rmSync(path.join(base, POINTER), { force: true });
+  else fs.writeFileSync(path.join(base, POINTER), JSON.stringify({ dir }));
+}
+
+export interface DesktopHooks {
+  /** The folder the app was started with; a moved data folder is pointed at from there (server/datadir.ts). */
+  baseDir: string;
+  /** Closes the app, runs `after` (the database is closed then), and starts it again. */
+  restart(after?: () => void): void;
+  pickFile(): Promise<string | null>;
+  pickFolder(): Promise<string | null>;
+}
+
+/** What happened at this start, for Settings: a restore, or a move that couldn't be done. */
+export interface StartNote { restored?: string; failed?: string }

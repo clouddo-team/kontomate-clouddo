@@ -1,0 +1,14 @@
+/* Demo build only (imported by DemoBanner.tsx): room for the fixed demo bar at the top. */
+:root { --demo-bar: 2rem; }
+.demo-bar { height: var(--demo-bar); }
+body { padding-top: var(--demo-bar); }
+#root { min-height: calc(100dvh - var(--demo-bar)) !important; }
+/* Desktop sidebar (AppShell): fixed top-0 h-full. */
+aside.fixed.top-0 { top: var(--demo-bar); height: calc(100% - var(--demo-bar)); }
+/* Sticky page headers (PageHeader) stop below the bar. */
+header.sticky.top-0 { top: var(--demo-bar); }
+/* Mobile menu button: fixed top-3. */
+button.fixed.top-3 { top: calc(var(--demo-bar) + 0.75rem); }
+/* Full-height pages (Assistant) and the auth screens fit under the bar. */
+.h-\[100dvh\] { height: calc(100dvh - var(--demo-bar)); }
+.min-h-screen { min-height: calc(100vh - var(--demo-bar)); }

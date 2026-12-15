@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest something KontoMate could do
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like to do, and why? A real situation helps most.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "KontoMate stays read-only: it will never trade, pay or move money."
