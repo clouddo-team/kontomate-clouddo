@@ -1727,6 +1727,7 @@ const es: Messages = {
   "error.ai_failed": "El servicio de IA devolvió un error. Inténtalo de nuevo en un momento.",
   "error.ai_bad_answer": "No se pudo leer la respuesta de la IA. Inténtalo otra vez o elige otro modelo.",
   "error.ai_invalid_url": "Escribe la dirección como http://… o https://….",
+  "error.ai_insecure_url": "http:// sin cifrar solo sirve para un modelo en este ordenador o en tu red doméstica. Para cualquier otro servidor usa https://, así tu clave y tus datos viajan cifrados.",
   "error.ai_invalid_model": "Eso no parece un nombre de modelo.",
   "error.ai_invalid_key": "Eso no parece una clave de API.",
   "error.ai_key_missing": "Pega tu clave de OpenRouter.",

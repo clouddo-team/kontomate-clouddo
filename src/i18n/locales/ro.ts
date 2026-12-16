@@ -1727,6 +1727,7 @@ const ro: Messages = {
   "error.ai_failed": "Serviciul AI a returnat o eroare. Încearcă din nou imediat.",
   "error.ai_bad_answer": "Răspunsul AI nu a putut fi citit. Încearcă din nou sau alege alt model.",
   "error.ai_invalid_url": "Introdu adresa ca http://… sau https://….",
+  "error.ai_insecure_url": "http:// simplu e doar pentru un model pe acest calculator sau în rețeaua de acasă. Pentru orice alt server folosește https://, ca cheia și datele să circule criptate.",
   "error.ai_invalid_model": "Nu pare un nume de model.",
   "error.ai_invalid_key": "Nu pare o cheie API.",
   "error.ai_key_missing": "Lipește cheia OpenRouter.",

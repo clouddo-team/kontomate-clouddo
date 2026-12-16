@@ -1726,6 +1726,7 @@ const en = {
   "error.ai_failed": "The AI service returned an error. Try again in a moment.",
   "error.ai_bad_answer": "The AI’s answer couldn’t be read. Try again, or choose another model.",
   "error.ai_invalid_url": "Enter the server address as http://… or https://….",
+  "error.ai_insecure_url": "Plain http:// is only for a model on this computer or your home network. For any other server use https://, so your key and data travel encrypted.",
   "error.ai_invalid_model": "That doesn’t look like a model name.",
   "error.ai_invalid_key": "That doesn’t look like an API key.",
   "error.ai_key_missing": "Paste your OpenRouter key.",

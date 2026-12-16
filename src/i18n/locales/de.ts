@@ -1727,6 +1727,7 @@ const de: Messages = {
   "error.ai_failed": "Der KI-Dienst hat einen Fehler gemeldet. Versuche es gleich noch einmal.",
   "error.ai_bad_answer": "Die Antwort der KI war nicht lesbar. Versuche es erneut oder wähle ein anderes Modell.",
   "error.ai_invalid_url": "Gib die Serveradresse als http://… oder https://… ein.",
+  "error.ai_insecure_url": "Einfaches http:// ist nur für ein Modell auf diesem Computer oder in deinem Heimnetz. Für jeden anderen Server nimm https://, damit Schlüssel und Daten verschlüsselt übertragen werden.",
   "error.ai_invalid_model": "Das sieht nicht nach einem Modellnamen aus.",
   "error.ai_invalid_key": "Das sieht nicht nach einem API-Schlüssel aus.",
   "error.ai_key_missing": "Füge deinen OpenRouter-Schlüssel ein.",
