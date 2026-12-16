@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Download, FolderInput, FolderOpen, HardDriveDownload, History, Loader2, Monitor, Moon, Sun, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -182,6 +183,8 @@ function BackupPanel() {
   const [busy, setBusy] = useState(false);
   const [restarting, setRestarting] = useState(false);
   const [pick, setPick] = useState("");
+  /** A move into a cloud-synced folder: the server waits for a second yes (move_confirm). */
+  const [cloudMove, setCloudMove] = useState<{ cloud: string; target: string } | null>(null);
   const last = status.data?.backups[0];
   const note = status.data?.last_start;
   const chosen = pick || last?.name || "";
@@ -189,8 +192,9 @@ function BackupPanel() {
   // Restore and Move restart the app; the server answers first, then this window closes.
   const restart = async (body: Record<string, unknown>) => {
     try {
-      const r = await apiPost<{ cancelled?: boolean; restarting?: boolean }>(config.routes.backup, body);
+      const r = await apiPost<{ cancelled?: boolean; restarting?: boolean; cloud?: string; target?: string }>(config.routes.backup, body);
       if (r.restarting) setRestarting(true);
+      else if (r.cloud && r.target) setCloudMove({ cloud: r.cloud, target: r.target });
     } catch (e) {
       toast({ title: e instanceof Error ? e.message : String(e), variant: "destructive" });
     }
@@ -261,6 +265,20 @@ function BackupPanel() {
                   title={t("settings.moveConfirmTitle")} description={t("settings.moveConfirmText")}
                   confirmLabel={t("settings.moveData")} onConfirm={() => void restart({ action: "move" })} />
               )}
+              <AlertDialog open={!!cloudMove} onOpenChange={(open) => { if (!open) setCloudMove(null); }}>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("settings.moveCloudTitle", { cloud: cloudMove?.cloud ?? "" })}</AlertDialogTitle>
+                    <AlertDialogDescription>{t("settings.moveCloudText", { cloud: cloudMove?.cloud ?? "", folder: cloudMove?.target ?? "" })}</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => void restart({ action: "move_confirm" })} className="bg-destructive text-destructive-foreground hover:brightness-110">
+                      {t("settings.moveCloudConfirm")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </ActionRow>
         )}

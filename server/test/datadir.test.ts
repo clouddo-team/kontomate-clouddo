@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { startApp, type DesktopHooks, type RunningApp } from "../app";
-import { resolveAppDir } from "../datadir";
+import { cloudFolder, resolveAppDir } from "../datadir";
 import { check, done } from "./harness";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kontomate-datadir-test-"));
@@ -117,6 +117,26 @@ try {
   picked = path.join(moved, "data");
   r = await api({ action: "move" });
   check("moving inside the data folder is refused", r.body.error === "move_inside", r);
+
+  // A cloud-synced folder needs a second yes.
+  check("cloud folders are recognised", cloudFolder("C:/Users/me/OneDrive - Firma/Finanzen", {}) === "OneDrive"
+    && cloudFolder("/Users/me/Library/CloudStorage/GoogleDrive-me@example.com/My Drive/x", {}) === "Google Drive"
+    && cloudFolder("/home/me/Dropbox/kontomate", {}) === "Dropbox"
+    && cloudFolder("D:/Sync/Files", { OneDrive: "D:/Sync" }) === "OneDrive"
+    && cloudFolder("/home/me/Documents/KontoMate", {}) === null, null);
+  r = await api({ action: "move_confirm" });
+  check("confirming a move nobody asked for is refused", r.body.error === "move_expired", r);
+  const cloudDir = path.join(tmp, "Dropbox", "KontoMate");
+  picked = cloudDir;
+  r = await api({ action: "move" });
+  check("a cloud-synced folder is named and waits for a second yes", r.body.cloud === "Dropbox" && r.body.target === cloudDir && !r.body.restarting
+    && pendingRestart === null, r);
+  r = await api({ action: "move_confirm" });
+  check("after the yes the move runs", r.body.restarting === true && r.body.target === cloudDir, r);
+  await restarted();
+  check("the app runs from the cloud folder", app.appDir === cloudDir && await count("Before backup") === 1, app.appDir);
+  r = await api({ action: "move_confirm" });
+  check("a yes is used only once", r.body.error === "move_expired", r);
 
   // And back to the default place, which also holds the system's files.
   picked = base;
