@@ -11,6 +11,62 @@ export interface Release { version: string; date: string; items: ReleaseItem[] }
 
 export const RELEASES: Release[] = [
   {
+    version: "0.1.1",
+    date: "2026-12-16",
+    items: [
+      { kind: "improved", text: {
+        en: "Delete all data now makes a backup first, which Restore can bring back, and with the app lock on it also asks for its password.",
+        bg: "Изтриването на всички данни вече първо прави резервно копие, което Възстанови може да върне, а при включено заключване иска и паролата му.",
+        de: "Alle Daten löschen erstellt jetzt zuerst eine Sicherung, die Wiederherstellen zurückholen kann, und fragt bei aktiver App-Sperre auch nach deren Passwort.",
+        es: "Borrar todos los datos ahora hace primero una copia de seguridad, que Restaurar puede recuperar, y con el bloqueo de la app activado también pide su contraseña.",
+        fr: "Supprimer toutes les données fait désormais d'abord une sauvegarde, que Restaurer peut ramener, et demande aussi le mot de passe du verrouillage s'il est activé.",
+        it: "Cancella tutti i dati ora fa prima un backup, che Ripristina può riportare, e con il blocco dell'app attivo chiede anche la sua password.",
+        pl: "Usuwanie wszystkich danych najpierw tworzy kopię zapasową, którą Przywróć może odzyskać, a przy włączonej blokadzie aplikacji pyta też o jej hasło.",
+        ro: "Ștergerea tuturor datelor face acum mai întâi o copie de rezervă, pe care Restaurează o poate aduce înapoi, iar cu blocarea aplicației activă cere și parola ei.",
+      } },
+      { kind: "improved", text: {
+        en: "Moving your data into a OneDrive, Dropbox, Google Drive or iCloud folder now asks again first: your whole financial history would also be stored in that cloud.",
+        bg: "Преместването на данните в папка на OneDrive, Dropbox, Google Drive или iCloud вече първо пита още веднъж: цялата ви финансова история би се пазила и в този облак.",
+        de: "Das Verschieben Ihrer Daten in einen OneDrive-, Dropbox-, Google-Drive- oder iCloud-Ordner fragt jetzt zuerst nach: Ihre ganze Finanzhistorie läge dann auch in dieser Cloud.",
+        es: "Mover sus datos a una carpeta de OneDrive, Dropbox, Google Drive o iCloud ahora pregunta antes otra vez: todo su historial financiero quedaría también en esa nube.",
+        fr: "Déplacer vos données dans un dossier OneDrive, Dropbox, Google Drive ou iCloud demande désormais une confirmation : tout votre historique financier serait aussi stocké dans ce cloud.",
+        it: "Spostare i tuoi dati in una cartella OneDrive, Dropbox, Google Drive o iCloud ora chiede prima conferma: tutta la tua storia finanziaria finirebbe anche in quel cloud.",
+        pl: "Przeniesienie danych do folderu OneDrive, Dropbox, Google Drive lub iCloud najpierw pyta jeszcze raz: cała Twoja historia finansowa trafiłaby też do tej chmury.",
+        ro: "Mutarea datelor într-un folder OneDrive, Dropbox, Google Drive sau iCloud cere acum mai întâi o confirmare: tot istoricul dumneavoastră financiar ar fi păstrat și în acel cloud.",
+      } },
+      { kind: "fixed", text: {
+        en: "Trading 212 and eToro don't show a key's rights, so KontoMate can't refuse a key that can trade there. The key dialog and the help now say so: create those keys read-only.",
+        bg: "Trading 212 и eToro не показват правата на ключа, затова KontoMate не може да откаже ключ, който може да търгува там. Прозорецът за ключа и помощта вече го казват: създайте тези ключове само за четене.",
+        de: "Trading 212 und eToro zeigen die Rechte eines Schlüssels nicht, daher kann KontoMate dort einen handelsfähigen Schlüssel nicht ablehnen. Der Schlüssel-Dialog und die Hilfe sagen das jetzt: Erstellen Sie diese Schlüssel nur mit Leserechten.",
+        es: "Trading 212 y eToro no muestran los permisos de una clave, así que KontoMate no puede rechazar allí una clave que pueda operar. El diálogo de la clave y la ayuda ahora lo dicen: cree esas claves de solo lectura.",
+        fr: "Trading 212 et eToro n'indiquent pas les droits d'une clé, KontoMate ne peut donc pas y refuser une clé capable de négocier. La fenêtre de la clé et l'aide le disent désormais : créez ces clés en lecture seule.",
+        it: "Trading 212 ed eToro non mostrano i permessi di una chiave, quindi KontoMate non può rifiutare lì una chiave che può fare trading. La finestra della chiave e la guida ora lo dicono: crea queste chiavi in sola lettura.",
+        pl: "Trading 212 i eToro nie pokazują uprawnień klucza, więc KontoMate nie może tam odrzucić klucza, który może handlować. Okno klucza i pomoc teraz to mówią: utwórz te klucze tylko do odczytu.",
+        ro: "Trading 212 și eToro nu arată drepturile unei chei, așa că KontoMate nu poate refuza acolo o cheie care poate tranzacționa. Fereastra cheii și ajutorul o spun acum: creați aceste chei doar pentru citire.",
+      } },
+      { kind: "improved", text: {
+        en: "A custom AI address with plain http:// now works only on this computer or your home network; any other server needs https://, so your key and data travel encrypted.",
+        bg: "Собствен AI адрес с обикновен http:// вече работи само на този компютър или в домашната ви мрежа; всеки друг сървър иска https://, за да пътуват ключът и данните ви криптирани.",
+        de: "Eine eigene KI-Adresse mit einfachem http:// funktioniert jetzt nur auf diesem Computer oder in Ihrem Heimnetz; jeder andere Server braucht https://, damit Schlüssel und Daten verschlüsselt übertragen werden.",
+        es: "Una dirección de IA propia con http:// sin cifrar ahora solo funciona en este ordenador o en su red doméstica; cualquier otro servidor necesita https://, para que su clave y sus datos viajen cifrados.",
+        fr: "Une adresse d'IA personnalisée en http:// simple ne fonctionne plus que sur cet ordinateur ou votre réseau domestique ; tout autre serveur exige https://, pour que votre clé et vos données voyagent chiffrées.",
+        it: "Un indirizzo IA personalizzato con semplice http:// ora funziona solo su questo computer o sulla rete di casa; qualsiasi altro server richiede https://, così chiave e dati viaggiano cifrati.",
+        pl: "Własny adres AI ze zwykłym http:// działa teraz tylko na tym komputerze lub w sieci domowej; każdy inny serwer wymaga https://, aby klucz i dane były przesyłane w formie zaszyfrowanej.",
+        ro: "O adresă AI proprie cu http:// simplu funcționează acum doar pe acest calculator sau în rețeaua de acasă; orice alt server cere https://, ca cheia și datele dumneavoastră să circule criptate.",
+      } },
+      { kind: "improved", text: {
+        en: "Security updates: the app now runs on Electron 45 with a current Chromium, and every dependency is on a version without known vulnerabilities.",
+        bg: "Обновления за сигурност: приложението вече работи с Electron 45 и актуален Chromium, а всички зависимости са на версии без известни уязвимости.",
+        de: "Sicherheitsupdates: Die App läuft jetzt auf Electron 45 mit aktuellem Chromium, und alle Abhängigkeiten sind auf Versionen ohne bekannte Schwachstellen.",
+        es: "Actualizaciones de seguridad: la app funciona ahora con Electron 45 y un Chromium actual, y todas las dependencias están en versiones sin vulnerabilidades conocidas.",
+        fr: "Mises à jour de sécurité : l'application tourne désormais sur Electron 45 avec un Chromium à jour, et toutes les dépendances sont dans des versions sans vulnérabilité connue.",
+        it: "Aggiornamenti di sicurezza: l'app ora gira su Electron 45 con un Chromium aggiornato, e tutte le dipendenze sono su versioni senza vulnerabilità note.",
+        pl: "Aktualizacje bezpieczeństwa: aplikacja działa teraz na Electron 45 z aktualnym Chromium, a wszystkie zależności są w wersjach bez znanych luk.",
+        ro: "Actualizări de securitate: aplicația rulează acum pe Electron 45 cu un Chromium actual, iar toate dependențele sunt la versiuni fără vulnerabilități cunoscute.",
+      } },
+    ],
+  },
+  {
     version: "0.1.0",
     date: "2026-12-15",
     items: [

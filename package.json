@@ -13,7 +13,7 @@
     "url": "https://github.com/hadesflow-ai/kontomate/issues"
   },
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "packageManager": "npm@9.5.0",
   "engines": {
