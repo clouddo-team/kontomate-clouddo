@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { BellRing, CheckCircle2, Landmark, Loader2, Pencil, Plus, Sparkles, Trash2, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

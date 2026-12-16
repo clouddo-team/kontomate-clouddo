@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { AlertTriangle, CheckCircle2, Download, KeyRound, Landmark, Loader2, Plus, ShieldCheck, Unplug } from "lucide-react";
 import { DOWNLOAD_URL } from "@/lib/app";
 import { Button } from "@/components/ui/button";

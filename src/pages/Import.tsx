@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fileSizeIssue, MAX_CSV_ROWS, MAX_PDF_PAGES } from "@/lib/import-size";
 import { asImportable, SpreadsheetError } from "@/lib/spreadsheet";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Pager } from "@/components/finance/Pager";
 import { HowItWorks } from "@/components/HowItWorks";

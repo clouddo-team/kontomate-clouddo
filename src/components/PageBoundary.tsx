@@ -3,7 +3,7 @@
 // until a manual reload. lazyPage() (src/lib/lazy-page.ts) reloads once by itself in that case; PageBoundary catches anything else a page
 // throws while loading or rendering, so the rest of the app (menu, other pages) keeps working.
 import { Component, useEffect, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { AlertTriangle, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
