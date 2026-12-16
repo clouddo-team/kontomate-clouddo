@@ -1,8 +1,42 @@
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.png">
+  <img src="docs/readme/hero-light.png" alt="KontoMate: your money in one place, on your own computer. Free, open source, for Windows, macOS and Linux." width="100%">
+</picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hadesflow-ai/kontomate/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/hadesflow-ai/kontomate?label=download&color=fcd535&labelColor=15171c"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-fcd535?labelColor=15171c"></a>
+  <a href="https://github.com/hadesflow-ai/kontomate/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/hadesflow-ai/kontomate/ci.yml?branch=main&label=ci&labelColor=15171c"></a>
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-15171c">
+</p>
+
+<p align="center">
+  <a href="https://kontomate.com/download/"><b>Download</b></a> ·
+  <a href="https://demo.kontomate.com">Try the online demo</a> ·
+  <a href="https://kontomate.com">Website</a> ·
+  <a href="https://github.com/hadesflow-ai/kontomate/issues">Report a bug</a>
+</p>
+
 # KontoMate
 
 **Your money in one place, on your own computer.** KontoMate is a free, open-source desktop app for Windows, macOS and Linux that keeps track of your bank accounts, cards, investments, crypto, gold and cash. There is no account to create and no server: your data stays in a folder on your computer.
 
-[Download](https://kontomate.com/download/) · [Try the online demo](https://demo.kontomate.com) · [Website](https://kontomate.com) · [Report a bug](https://github.com/hadesflow-ai/kontomate/issues)
+<p align="center">
+  <a href="docs/readme/kontomate-launch.mp4"><img src="docs/readme/launch-preview.gif" alt="The 48-second launch video (click to play)" width="100%"></a>
+  <br><sub>48 seconds, click to play</sub>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/features-dark.png">
+  <img src="docs/readme/features-light.png" alt="Everything in one view; banks and brokers; or just import; read-only, forever; ask your AI apps; free and open source." width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/screenshot-dark.png">
+  <img src="docs/readme/screenshot-light.png" alt="The KontoMate dashboard with demo data: net worth, its chart over time, the split by asset type and cash flow." width="100%">
+</picture>
 
 - **Everything in one view:** net worth, cash flow, budget, income and expense plan, portfolio, goals, subscriptions, monthly reports.
 - **Banks:** import statements (PDF, CSV, Excel, XML or a photo), or connect your bank read-only through your own free [Enable Banking](https://enablebanking.com) application (EU, PSD2).
@@ -46,6 +80,11 @@ Each release lists SHA-256 checksums (`SHA256SUMS-<os>.txt`).
 - **Keys** (bank, platform, AI) are encrypted with your system's key store (Windows DPAPI, macOS Keychain, Linux Secret Service). They are never in backups or exports.
 - **App lock:** an optional password that locks KontoMate after a few minutes of inactivity.
 - **Uninstalling** keeps the data folder. Delete it yourself if you want it gone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/privacy-dark.png">
+  <img src="docs/readme/privacy-light.png" alt="Everything stays on your computer: the app, your data and your keys. The only things that leave it are price requests, your AI provider when you use AI, your bank or broker connections, and the update check." width="100%">
+</picture>
 
 **What leaves your computer:** price requests (only coin and currency names), what you send to your AI provider when you use an AI feature, your bank and platform requests, and one update check against GitHub Releases. That's all: no analytics, no telemetry.
 
