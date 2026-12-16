@@ -58,6 +58,17 @@ const today = new Date().toISOString().slice(0, 10);
 
 app = await start();
 try {
+  // --- The static files stay inside dist/ (an encoded ../ to a sibling folder named dist-… is refused) ---
+  fs.mkdirSync(path.join(tmp, "dist-electron"));
+  fs.writeFileSync(path.join(tmp, "dist-electron", "secret.txt"), "not for the web");
+  const page = (p: string) => fetch(`http://127.0.0.1:${app.server.port}${p}`).then(async (r) => ({ status: r.status, text: await r.text() }));
+  check("the app page is served", (await page("/")).text === "<!doctype html>", null);
+  const sibling = await page("/..%2Fdist-electron%2Fsecret.txt");
+  check("a sibling folder can't be reached", sibling.status === 404 && !sibling.text.includes("not for the web"), sibling);
+  const sibling2 = await page("/..%5Cdist-electron%5Csecret.txt");
+  check("…not with backslashes either", sibling2.status === 404 && !sibling2.text.includes("not for the web"), sibling2);
+  check("a broken escape is a 400", (await page("/%E0%A4%A")).status === 400, null);
+
   // --- Restore ---
   await app.db.finance("transactions.add", { amount: -10, description: "Before backup", booked_at: today });
   const made = await api({ action: "now" });

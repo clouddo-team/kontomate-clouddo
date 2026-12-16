@@ -86,8 +86,10 @@ export function startServer({ routes, staticDir, token, port = 0, devOrigin, log
   };
 
   const serveStatic = (urlPath: string, res: http.ServerResponse) => {
-    let file = path.join(root, decodeURIComponent(urlPath));
-    if (!file.startsWith(root)) { res.writeHead(404).end(); return; }
+    let file: string;
+    try { file = path.join(root, decodeURIComponent(urlPath)); } catch { res.writeHead(400).end(); return; }
+    // Inside root only: an encoded "..%2F" must not reach a sibling folder whose name starts the same (dist-electron).
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(404).end(); return; }
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
       // SPA: unknown paths without a file extension get the app (React Router).
       if (/\.[a-z0-9]+$/i.test(urlPath)) { res.writeHead(404).end(); return; }
