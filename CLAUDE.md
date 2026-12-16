@@ -7,7 +7,7 @@ Context for AI coding assistants (and humans) working on this codebase. `AGENTS.
 KontoMate is a **free, open-source (MIT) desktop app** for Windows, macOS and Linux that tracks one person's money: bank accounts and cards, investments, crypto, gold, cash, cars and homes. It runs entirely on the user's computer: no account, no server, no telemetry. The UI is in 8 languages; amounts are in EUR (BGN converts at the fixed 1.95583).
 
 - **Banks:** statement import (PDF, CSV, Excel, XML, photo), or a read-only connection through the user's **own** Enable Banking application (EU PSD2).
-- **Platforms:** Binance, Trading 212, Interactive Brokers, Kraken, Coinbase, Bybit, eToro with the user's **own read-only key** (keys that can trade or withdraw are refused), or an import of positions.
+- **Platforms:** Binance, Trading 212, Interactive Brokers, Kraken, Coinbase, Bybit, eToro with the user's **own read-only key** (keys that can trade or withdraw are refused where the platform reports a key's rights: Binance, Kraken, Coinbase, Bybit; Trading 212 and eToro can't be checked, and the UI says so), or an import of positions.
 - **Money tools:** dashboard, budget with a spending calendar, income/expense plan, recurring investments, Property and Car (one page component, `src/components/finance/CostTracker.tsx`), goals, watchlist and alerts, detected subscriptions, monthly reports, insights.
 - **AI (optional, user's own key):** statement extraction, categorisation, an assistant, the monthly report. OpenRouter by default (`anthropic/claude-haiku-5.5`), or any OpenAI-compatible URL (Ollama, LM Studio).
 - **MCP server** so Claude Desktop, Claude Code, Codex and Cursor can read the user's data.
