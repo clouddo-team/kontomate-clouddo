@@ -40,6 +40,28 @@ export class AiConfigError extends Error {}
 
 const URL_RE = /^https?:\/\/[^\s/?#]+(\/[^\s?#]*)?$/;
 
+/**
+ * Plain http is fine for a model on this computer or the home network (Ollama, LM Studio), but to any other host it
+ * would send the key and the user's financial data unencrypted: such an address must use https.
+ */
+export function insecureAiUrl(baseUrl: string): boolean {
+  let u: URL;
+  try { u = new URL(baseUrl); } catch { return true; }
+  if (u.protocol === "https:") return false;
+  if (u.protocol !== "http:") return true;
+  const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (host === "localhost" || /\.(localhost|local|lan|internal|home\.arpa)$/.test(host)) return false;
+  if (!host.includes(".") && !host.includes(":")) return false; // a machine name on the home network
+  const v4 = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(host);
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    return !(a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254)
+      || (a === 100 && b >= 64 && b <= 127)); // 100.64/10: Tailscale and other private overlays
+  }
+  if (host.includes(":")) return !(host === "::1" || /^f[cd]/.test(host) || /^fe[89ab]/.test(host));
+  return true;
+}
+
 export interface AiSettings {
   status(): AiStatus;
   /** The full config for a call; null without a key (or a custom URL, which may need none). */
@@ -86,6 +108,7 @@ export function createAiSettings(file: string, codec: KeyCodec = PLAIN_CODEC): A
       const provider: Provider = input.provider === "custom" ? "custom" : "openrouter";
       const baseUrl = provider === "openrouter" ? OPENROUTER_URL : String(input.base_url ?? "").trim().replace(/\/+$/, "");
       if (!URL_RE.test(baseUrl) || baseUrl.length > 300) throw new AiConfigError("ai_invalid_url");
+      if (insecureAiUrl(baseUrl)) throw new AiConfigError("ai_insecure_url");
       const model = String(input.model ?? "").trim() || DEFAULT_MODEL;
       if (model.length > 120 || /\s/.test(model)) throw new AiConfigError("ai_invalid_model");
       // An empty key keeps the saved one (the page never sees it); "-" is not special.

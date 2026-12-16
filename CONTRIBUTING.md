@@ -13,7 +13,7 @@ npm install
 npm run dev:mock     # app with demo data at http://localhost:8080 (the terminal prints the link to open)
 ```
 
-Node.js 20 or newer. No other services: the database is PGlite (Postgres in WebAssembly) and runs inside the app.
+Node.js 22.12 or newer. No other services: the database is PGlite (Postgres in WebAssembly) and runs inside the app.
 
 ## Before a pull request
 

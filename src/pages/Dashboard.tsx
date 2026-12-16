@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { AlertTriangle, Bell, CalendarClock, CheckCircle2, MessageSquare, PieChart, Target, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useFinance } from "@/lib/api";

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { AlertTriangle, CheckCircle2, Download, KeyRound, Landmark, Loader2, Plus, ShieldCheck, Unplug } from "lucide-react";
 import { DOWNLOAD_URL } from "@/lib/app";
 import { Button } from "@/components/ui/button";
@@ -60,6 +60,9 @@ function countries(): [string, string][] {
   const names = new Intl.DisplayNames([intlLocale()], { type: "region" });
   return COUNTRY_CODES.map((c): [string, string] => [c, names.of(c) ?? c]).sort((a, b) => a[1].localeCompare(b[1], intlLocale()));
 }
+
+/** Platforms that don't report a key's rights: KontoMate can't refuse a key that can trade there (server/connections/platforms). */
+const UNCHECKED_RIGHTS = new Set<PlatformProvider>(["trading212", "etoro"]);
 
 const PLATFORMS: { provider: PlatformProvider; name: string; what: MessageKey; steps: MessageKey[] }[] = [
   {
@@ -440,7 +443,7 @@ function KeyDialog({ platform: p, label, variant = "default" }: { platform: (typ
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("connections.keyTitle", { name: p.name })}</DialogTitle>
-          <DialogDescription>{t("connections.keyText")}</DialogDescription>
+          <DialogDescription>{t(UNCHECKED_RIGHTS.has(p.provider) ? "connections.keyTextUnchecked" : "connections.keyText")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={save} className="space-y-4" autoComplete="off">
           {fields.map((f) => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import {
   Bitcoin, BookOpen, Building2, Car, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Coins, FlaskConical, KeyRound, Landmark, Link2, Loader2, Lock, PieChart, PiggyBank, Plug,
   ShieldCheck, Sparkles, Trash2, Upload, X, type LucideIcon,

@@ -148,14 +148,18 @@ function createWindow() {
   win.on("closed", () => { win = null; });
 
   // Links to anything but the app open in the user's browser; the window never navigates away from the app.
+  // Compared by exact origin: a prefix test would let http://127.0.0.1:5000 match http://127.0.0.1:50001.
+  const isApp = (url: string) => {
+    try { return new URL(url).origin === origin; } catch { return false; }
+  };
   const external = (url: string) => {
-    if (/^https?:\/\//i.test(url) && !url.startsWith(origin)) shell.openExternal(url);
+    if (/^https?:\/\//i.test(url) && !isApp(url)) shell.openExternal(url);
   };
   win.webContents.setWindowOpenHandler(({ url }) => { external(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => {
-    if (!url.startsWith(origin)) { e.preventDefault(); external(url); }
+    if (!isApp(url)) { e.preventDefault(); external(url); }
   });
-  // The app asks for the camera (statement photos); nothing else.
+  // The app asks for the camera (statement photos) and the microphone (speaking to the assistant); nothing else.
   win.webContents.session.setPermissionRequestHandler((_wc, permission, cb) => cb(permission === "media" || permission === "clipboard-sanitized-write"));
 
   win.loadURL(running.server.openUrl);

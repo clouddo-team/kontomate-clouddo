@@ -40,6 +40,46 @@ export const same = (a: string, b: string) => {
   return process.platform === "win32" || process.platform === "darwin" ? n(a).toLowerCase() === n(b).toLowerCase() : n(a) === n(b);
 };
 
+/** Folder names that cloud-sync clients use (Windows, macOS, Linux). */
+const CLOUD_NAMES: [RegExp, string][] = [
+  [/^onedrive\b/i, "OneDrive"],
+  [/^dropbox\b/i, "Dropbox"],
+  [/^(google ?drive|my drive|googledrive-.*)$/i, "Google Drive"],
+  [/^(icloud ?drive.*|mobile documents|com~apple~clouddocs)$/i, "iCloud"],
+  [/^box( sync)?$/i, "Box"],
+  [/^pcloud ?drive$/i, "pCloud"],
+  [/^mega(sync)?( downloads)?$/i, "MEGA"],
+  [/^nextcloud$/i, "Nextcloud"],
+  [/^owncloud$/i, "ownCloud"],
+];
+
+/**
+ * The cloud service whose synced folder holds `target`, or null. A synced data folder sends the whole database and
+ * its backups to that cloud, and a sync client changing files under a running database can break it, so a move
+ * there needs a second "yes" (routes.ts). Recognised by the OneDrive variables Windows sets, macOS's CloudStorage
+ * folder, and the usual folder names.
+ */
+export function cloudFolder(target: string, env: Record<string, string | undefined> = process.env): string | null {
+  const full = path.resolve(target);
+  for (const v of ["OneDrive", "OneDriveConsumer", "OneDriveCommercial"]) {
+    const root = env[v];
+    if (!root) continue;
+    const rel = path.relative(path.resolve(root), full);
+    if (!rel.startsWith("..") && !path.isAbsolute(rel)) return "OneDrive";
+  }
+  const parts = full.split(/[\\/]+/).filter(Boolean);
+  for (let i = 0; i < parts.length; i++) {
+    // macOS: ~/Library/CloudStorage/<Provider-account>/…
+    if (parts[i] === "CloudStorage" && parts[i - 1] === "Library" && parts[i + 1]) {
+      const p = parts[i + 1];
+      return CLOUD_NAMES.find(([re]) => re.test(p.split("-")[0]))?.[1] ?? p.split("-")[0];
+    }
+    const hit = CLOUD_NAMES.find(([re]) => re.test(parts[i]));
+    if (hit) return hit[1];
+  }
+  return null;
+}
+
 /**
  * Checks a target for a move: not the current folder, not inside it, and empty (or missing).
  * Throws an error code for the UI (`move_same`, `move_inside`, `move_not_empty`).

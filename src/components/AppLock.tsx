@@ -11,23 +11,16 @@ import { apiPost, LOCKED_EVENT } from "@/lib/api";
 import { config } from "@/lib/config";
 import { t, type MessageKey } from "@/i18n";
 import { APP_NAME } from "@/lib/app";
+import { LOCK_KEY, lockCall, useLockStatus, type LockStatus } from "@/lib/app-lock";
 
 /**
  * The optional app lock (server/lock.ts). The server enforces it: while locked, every /api/* route but
  * /api/lock answers 423. This file shows the lock screen, locks after the chosen idle minutes, and holds the
  * Settings panel. Off by default.
  */
-export interface LockStatus { enabled: boolean; locked: boolean; idle_minutes: number; wait_seconds: number }
-
-const LOCK_KEY = ["app-lock"];
 const IDLE_CHOICES = [0, 1, 5, 10, 15, 30, 60];
 const ACTIVITY = ["mousemove", "mousedown", "keydown", "touchstart", "wheel"] as const;
 
-const lockCall = (body: Record<string, unknown>) => apiPost<LockStatus>(config.routes.lock, body);
-
-function useLockStatus() {
-  return useQuery({ queryKey: LOCK_KEY, queryFn: () => lockCall({ action: "status" }), staleTime: 30_000 });
-}
 
 /** Shows the lock screen instead of the app while the app is locked. */
 export function LockGate({ children }: { children: ReactNode }) {

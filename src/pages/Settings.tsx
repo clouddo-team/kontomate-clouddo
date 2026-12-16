@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Download, FolderInput, FolderOpen, HardDriveDownload, History, Loader2, Monitor, Moon, Sun, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -20,6 +21,7 @@ import { DemoDataSettings, GuideSettings } from "@/components/onboarding/Onboard
 import { DataSafetySection } from "@/components/DataSafety";
 import { ActionRow } from "@/components/ActionRow";
 import { AppLockPanel } from "@/components/AppLock";
+import { useLockStatus } from "@/lib/app-lock";
 import { AiPanel } from "@/components/AiSettings";
 import { McpPanel } from "@/components/McpSettings";
 import { UpdatePanel } from "@/components/UpdateSettings";
@@ -182,6 +184,8 @@ function BackupPanel() {
   const [busy, setBusy] = useState(false);
   const [restarting, setRestarting] = useState(false);
   const [pick, setPick] = useState("");
+  /** A move into a cloud-synced folder: the server waits for a second yes (move_confirm). */
+  const [cloudMove, setCloudMove] = useState<{ cloud: string; target: string } | null>(null);
   const last = status.data?.backups[0];
   const note = status.data?.last_start;
   const chosen = pick || last?.name || "";
@@ -189,8 +193,9 @@ function BackupPanel() {
   // Restore and Move restart the app; the server answers first, then this window closes.
   const restart = async (body: Record<string, unknown>) => {
     try {
-      const r = await apiPost<{ cancelled?: boolean; restarting?: boolean }>(config.routes.backup, body);
+      const r = await apiPost<{ cancelled?: boolean; restarting?: boolean; cloud?: string; target?: string }>(config.routes.backup, body);
       if (r.restarting) setRestarting(true);
+      else if (r.cloud && r.target) setCloudMove({ cloud: r.cloud, target: r.target });
     } catch (e) {
       toast({ title: e instanceof Error ? e.message : String(e), variant: "destructive" });
     }
@@ -261,6 +266,20 @@ function BackupPanel() {
                   title={t("settings.moveConfirmTitle")} description={t("settings.moveConfirmText")}
                   confirmLabel={t("settings.moveData")} onConfirm={() => void restart({ action: "move" })} />
               )}
+              <AlertDialog open={!!cloudMove} onOpenChange={(open) => { if (!open) setCloudMove(null); }}>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("settings.moveCloudTitle", { cloud: cloudMove?.cloud ?? "" })}</AlertDialogTitle>
+                    <AlertDialogDescription>{t("settings.moveCloudText", { cloud: cloudMove?.cloud ?? "", folder: cloudMove?.target ?? "" })}</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => void restart({ action: "move_confirm" })} className="bg-destructive text-destructive-foreground hover:brightness-110">
+                      {t("settings.moveCloudConfirm")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </ActionRow>
         )}
@@ -271,9 +290,13 @@ function BackupPanel() {
 
 function DataPanel() {
   const { toast } = useToast();
+  const qc = useQueryClient();
   const refresh = useRefreshFinance();
   const [confirm, setConfirm] = useState("");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"export" | "delete" | null>(null);
+  // With the app lock on, deleting everything also needs its password (routes.ts, data-delete).
+  const lockOn = useLockStatus().data?.enabled === true;
   const onboarding = useOnboarding();
 
   const exportData = async () => {
@@ -296,10 +319,12 @@ function DataPanel() {
   const deleteAll = async () => {
     setBusy("delete");
     try {
-      await apiPost(config.routes.dataDelete, { confirm: DELETE_TOKEN });
+      await apiPost(config.routes.dataDelete, lockOn ? { confirm: DELETE_TOKEN, password } : { confirm: DELETE_TOKEN });
       toast({ title: t("settings.deleted"), description: t("settings.deletedText") });
       setConfirm("");
+      setPassword("");
       refresh();
+      qc.invalidateQueries({ queryKey: ["backup-status"] });
     } catch (e) {
       toast({ title: t("settings.deleteFailed"), description: e instanceof Error ? e.message : "", variant: "destructive" });
     } finally {
@@ -322,13 +347,19 @@ function DataPanel() {
           <div className="max-w-prose">
             <p className="font-medium text-destructive">{t("settings.deleteAllTitle")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{t("settings.deleteAllText")}</p>
+            {!__DEMO__ && <p className="mt-1 text-sm text-muted-foreground">{t("settings.deleteAllBackup")}</p>}
           </div>
           <div className="max-w-sm">
             <Field id="del" label={t("settings.typeToConfirm", { word: t("settings.deleteWord") })}>
               <Input id="del" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
             </Field>
+            {lockOn && (
+              <Field id="del-password" label={t("settings.deletePassword")} className="mt-3">
+                <Input id="del-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+              </Field>
+            )}
           </div>
-          <Button type="submit" variant="destructive" disabled={confirm.trim().toUpperCase() !== t("settings.deleteWord").toUpperCase() || busy !== null}>
+          <Button type="submit" variant="destructive" disabled={confirm.trim().toUpperCase() !== t("settings.deleteWord").toUpperCase() || (lockOn && !password) || busy !== null}>
             {busy === "delete" ? <Loader2 className="animate-spin" /> : <Trash2 />} {t("settings.deleteAll")}
           </Button>
         </form>

@@ -94,7 +94,7 @@ Each release lists SHA-256 checksums (`SHA256SUMS-<os>.txt`).
 
 ## Run from source
 
-Needs Node.js 20 or newer.
+Needs Node.js 22.12 or newer.
 
 ```bash
 npm install

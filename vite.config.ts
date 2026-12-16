@@ -82,26 +82,29 @@ export default defineConfig(({ mode }) => {
     ...(demo ? { optimizeDeps: { exclude: ['@electric-sql/pglite'] } } : {}),
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src"),
+        "@": path.resolve(import.meta.dirname, "./src"),
         // The demo runs the shared server routes in the browser; their Node-only imports are never called there.
-        ...(demo ? Object.fromEntries(["node:fs", "node:path", "node:crypto", "node:zlib"].map((m) => [m, path.resolve(__dirname, "./src/demo/node-stub.ts")])) : {}),
+        ...(demo ? Object.fromEntries(["node:fs", "node:path", "node:crypto", "node:zlib"].map((m) => [m, path.resolve(import.meta.dirname, "./src/demo/node-stub.ts")])) : {}),
       },
     },
     build: {
       // Optimize build for Cloudflare Pages
       target: 'es2020',
       outDir: demo ? 'dist-demo' : 'dist',
-      // The demo's own chunk holds PGlite and the SQL (~850 kB); expected, so no warning for it.
-      ...(demo ? { chunkSizeWarningLimit: 1000 } : {}),
+      // The demo's own chunk holds PGlite and the SQL (~1.1 MB with Rolldown) and its PDF reader is ~1.4 MB, both loaded
+      // only when used; expected, so no warning for them.
+      ...(demo ? { chunkSizeWarningLimit: 1500 } : {}),
       assetsDir: 'assets',
       sourcemap: mode === 'development',
-      minify: 'esbuild',
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks: {
-            vendor: ['react', 'react-dom'],
-            ui: ['@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu', '@radix-ui/react-toast'],
-            router: ['react-router-dom'],
+          // Long-lived libraries in their own chunks, so an app update doesn't re-download them.
+          codeSplitting: {
+            groups: [
+              { name: 'vendor', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+              { name: 'ui', test: /[\\/]node_modules[\\/]@radix-ui[\\/]react-(dialog|dropdown-menu|toast)[\\/]/ },
+              { name: 'router', test: /[\\/]node_modules[\\/]react-router[\\/]/ },
+            ],
           },
         },
       },
@@ -111,7 +114,7 @@ export default defineConfig(({ mode }) => {
     define: {
       __BUILD_ID__: JSON.stringify(buildId()),
       // The app version (package.json): the website's feedback form and GitHub issues ask for it.
-      __APP_VERSION__: JSON.stringify(JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')).version),
+      __APP_VERSION__: JSON.stringify(JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, 'package.json'), 'utf8')).version),
       // Public demo build: the in-browser /api (src/demo). Anything else drops that code entirely.
       __DEMO__: JSON.stringify(demo),
       // Only non-sensitive vars are exposed to the browser.

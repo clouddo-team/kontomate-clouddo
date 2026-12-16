@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PriceAttribution } from "@/components/finance/PriceAttribution";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Coins, FileUp, Loader2, PieChart, Plus, ReceiptText, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

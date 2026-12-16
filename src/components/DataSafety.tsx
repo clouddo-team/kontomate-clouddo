@@ -1,7 +1,8 @@
 // "Is my data safe?" (04.12.2026, rewritten for the local app 15.12.2026): six short reassurances, not an inventory
 // of what is stored. Each must stay true of the code:
-//   - read-only by design: no payment, transfer or order feature; platform keys must be read-only (connectors refuse
-//     keys that can trade); MCP tools can't delete or move money;
+//   - read-only by design: no payment, transfer or order feature; platform keys must be read-only (Binance, Kraken,
+//     Coinbase and Bybit refuse keys that can trade; Trading 212 and eToro can't be checked, the steps say so; an IBKR
+//     Flex token only reads); MCP tools can't delete or move money;
 //   - local: the database is a folder on this computer (server/app.ts); there's no account or KontoMate server, and
 //     nothing is sent to us (prices, the user's own AI, bank and platform calls only);
 //   - keys: connections.json and ai.json, encrypted with the OS key store, never in the database, backups or exports;

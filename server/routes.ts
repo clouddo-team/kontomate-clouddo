@@ -10,7 +10,7 @@ import { apiErrorCode } from "./db";
 import fs from "node:fs";
 import path from "node:path";
 import { backupNow, listBackups, requestRestore } from "./backup";
-import { checkMoveTarget, moveAppDir, same } from "./datadir";
+import { checkMoveTarget, cloudFolder, moveAppDir, same } from "./datadir";
 import type { DesktopHooks, StartNote } from "./datadir";
 import type { UpdateHooks } from "./update";
 import { LockError, type AppLock } from "./lock";
@@ -65,6 +65,9 @@ export function createRoutes({ db, files, lock, ai: aiSettings, connections, mcp
       throw e;
     }
   };
+
+  /** A move into a cloud-synced folder waits here for the user's second yes (move_confirm), at most 5 minutes. */
+  let pendingMove: { target: string; expires: number } | null = null;
 
   const routes: Record<string, Handler> = {
     // --- The optional app lock (server/lock.ts): the only route that answers while the app is locked ---
@@ -121,6 +124,13 @@ export function createRoutes({ db, files, lock, ai: aiSettings, connections, mcp
     },
     "POST /api/data-delete": async (b) => {
       if (b.confirm !== DELETE_TOKEN) return fail("confirm_delete");
+      // With the app lock on, deleting needs its password too: an open, unlocked window (or a program holding the
+      // local token) alone can't wipe the data.
+      if (lock?.status().enabled) {
+        try { await lock.unlock(b.password); } catch (e) { if (e instanceof LockError) return fail(e.message); throw e; }
+      }
+      // A backup first, kept apart from the daily rotation, so Restore can bring the data back.
+      if (files) await backupNow(db, files.backupDir, "-before-delete");
       await connections?.forgetAll(); // close the bank consents and forget every key first
       return ok(await db.internal("data.delete_all", { confirm: b.confirm }));
     },
@@ -162,14 +172,30 @@ export function createRoutes({ db, files, lock, ai: aiSettings, connections, mcp
         setTimeout(() => desktop.restart(), 300);
         return ok({ restarting: true });
       }
-      if (b.action === "move") {
+      if (b.action === "move" || b.action === "move_confirm") {
         if (!desktop) return fail("not_available");
-        const chosen = await desktop.pickFolder();
-        if (!chosen) return ok({ cancelled: true });
-        // An empty folder, the default place or the current one is used as it is; otherwise a KontoMate folder inside.
-        const asIs = !fs.existsSync(chosen) || fs.readdirSync(chosen).length === 0 || same(chosen, desktop.baseDir) || same(chosen, files.appDir);
-        const target = asIs ? chosen : path.join(chosen, "KontoMate");
-        try { checkMoveTarget(files.appDir, target, desktop.baseDir); } catch (e) { return fail((e as Error).message); }
+        let target: string;
+        if (b.action === "move_confirm") {
+          // The folder the user already picked, after they agreed to a cloud-synced place.
+          const p = pendingMove;
+          pendingMove = null;
+          if (!p || Date.now() > p.expires) return fail("move_expired");
+          target = p.target;
+          try { checkMoveTarget(files.appDir, target, desktop.baseDir); } catch (e) { return fail((e as Error).message); }
+        } else {
+          pendingMove = null;
+          const chosen = await desktop.pickFolder();
+          if (!chosen) return ok({ cancelled: true });
+          // An empty folder, the default place or the current one is used as it is; otherwise a KontoMate folder inside.
+          const asIs = !fs.existsSync(chosen) || fs.readdirSync(chosen).length === 0 || same(chosen, desktop.baseDir) || same(chosen, files.appDir);
+          target = asIs ? chosen : path.join(chosen, "KontoMate");
+          try { checkMoveTarget(files.appDir, target, desktop.baseDir); } catch (e) { return fail((e as Error).message); }
+          const cloud = cloudFolder(target);
+          if (cloud) {
+            pendingMove = { target, expires: Date.now() + 5 * 60_000 };
+            return ok({ cloud, target });
+          }
+        }
         const from = files.appDir;
         setTimeout(() => desktop.restart(() => {
           try { moveAppDir(desktop.baseDir, from, target); } catch (e) {

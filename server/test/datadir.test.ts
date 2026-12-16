@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { startApp, type DesktopHooks, type RunningApp } from "../app";
-import { resolveAppDir } from "../datadir";
+import { cloudFolder, resolveAppDir } from "../datadir";
 import { check, done } from "./harness";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kontomate-datadir-test-"));
@@ -41,6 +41,13 @@ async function api(body: Record<string, unknown>) {
   });
   return { status: r.status, body: await r.json() as Record<string, unknown> };
 }
+async function post(route: string, body: Record<string, unknown>) {
+  const token = fs.readFileSync(path.join(app.appDir, "token"), "utf8").trim();
+  const r = await fetch(`http://127.0.0.1:${app.server.port}/api/${route}`, {
+    method: "POST", headers: { "Content-Type": "application/json", Cookie: `kontomate_local=${token}` }, body: JSON.stringify(body),
+  });
+  return { status: r.status, body: await r.json() as Record<string, unknown> };
+}
 async function restarted() {
   for (let i = 0; i < 50 && !pendingRestart; i++) await new Promise((r) => setTimeout(r, 50));
   await pendingRestart;
@@ -51,6 +58,17 @@ const today = new Date().toISOString().slice(0, 10);
 
 app = await start();
 try {
+  // --- The static files stay inside dist/ (an encoded ../ to a sibling folder named dist-… is refused) ---
+  fs.mkdirSync(path.join(tmp, "dist-electron"));
+  fs.writeFileSync(path.join(tmp, "dist-electron", "secret.txt"), "not for the web");
+  const page = (p: string) => fetch(`http://127.0.0.1:${app.server.port}${p}`).then(async (r) => ({ status: r.status, text: await r.text() }));
+  check("the app page is served", (await page("/")).text === "<!doctype html>", null);
+  const sibling = await page("/..%2Fdist-electron%2Fsecret.txt");
+  check("a sibling folder can't be reached", sibling.status === 404 && !sibling.text.includes("not for the web"), sibling);
+  const sibling2 = await page("/..%5Cdist-electron%5Csecret.txt");
+  check("…not with backslashes either", sibling2.status === 404 && !sibling2.text.includes("not for the web"), sibling2);
+  check("a broken escape is a 400", (await page("/%E0%A4%A")).status === 400, null);
+
   // --- Restore ---
   await app.db.finance("transactions.add", { amount: -10, description: "Before backup", booked_at: today });
   const made = await api({ action: "now" });
@@ -118,6 +136,26 @@ try {
   r = await api({ action: "move" });
   check("moving inside the data folder is refused", r.body.error === "move_inside", r);
 
+  // A cloud-synced folder needs a second yes.
+  check("cloud folders are recognised", cloudFolder("C:/Users/me/OneDrive - Firma/Finanzen", {}) === "OneDrive"
+    && cloudFolder("/Users/me/Library/CloudStorage/GoogleDrive-me@example.com/My Drive/x", {}) === "Google Drive"
+    && cloudFolder("/home/me/Dropbox/kontomate", {}) === "Dropbox"
+    && cloudFolder("D:/Sync/Files", { OneDrive: "D:/Sync" }) === "OneDrive"
+    && cloudFolder("/home/me/Documents/KontoMate", {}) === null, null);
+  r = await api({ action: "move_confirm" });
+  check("confirming a move nobody asked for is refused", r.body.error === "move_expired", r);
+  const cloudDir = path.join(tmp, "Dropbox", "KontoMate");
+  picked = cloudDir;
+  r = await api({ action: "move" });
+  check("a cloud-synced folder is named and waits for a second yes", r.body.cloud === "Dropbox" && r.body.target === cloudDir && !r.body.restarting
+    && pendingRestart === null, r);
+  r = await api({ action: "move_confirm" });
+  check("after the yes the move runs", r.body.restarting === true && r.body.target === cloudDir, r);
+  await restarted();
+  check("the app runs from the cloud folder", app.appDir === cloudDir && await count("Before backup") === 1, app.appDir);
+  r = await api({ action: "move_confirm" });
+  check("a yes is used only once", r.body.error === "move_expired", r);
+
   // And back to the default place, which also holds the system's files.
   picked = base;
   r = await api({ action: "move" });
@@ -125,6 +163,23 @@ try {
   await restarted();
   check("back home: data there, pointer gone, moved copy removed", app.appDir === base && await count("Before backup") === 1
     && !fs.existsSync(path.join(base, "location.json")) && !fs.existsSync(path.join(moved, "data")), fs.readdirSync(base));
+
+  // --- Delete all data: with the app lock on it needs the password, and a backup comes first ---
+  r = await post("lock", { action: "set", password: "correct horse", idle_minutes: 0 });
+  check("the app lock is on", r.body.enabled === true, r);
+  r = await post("data-delete", { confirm: "ИЗТРИЙ" });
+  check("delete all without the lock password is refused", r.body.error === "wrong_password" && await count("Before backup") === 1, r);
+  r = await post("data-delete", { confirm: "ИЗТРИЙ", password: "correct horse" });
+  check("delete all with the lock password deletes", r.status === 200 && await count("Before backup") === 0, r);
+  st = await api({ action: "status" });
+  const kept = (st.body.backups as { name: string }[]).find((b) => b.name.endsWith("-before-delete.tar.gz"));
+  check("a backup was made first and is offered for restore", !!kept, st.body.backups);
+  r = await api({ action: "restore", name: kept?.name });
+  check("restoring it restarts", r.body.restarting === true, r);
+  await restarted();
+  r = await post("lock", { action: "unlock", password: "correct horse" });
+  check("…and brings the data back", r.body.locked === false && await count("Before backup") === 1, r);
+  await post("lock", { action: "remove", current: "correct horse" });
 } finally {
   await app.close();
   fs.rmSync(tmp, { recursive: true, force: true });
