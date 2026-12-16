@@ -66,7 +66,7 @@ BrowserWindow → http://127.0.0.1:<port>/__open?t=<token>  (src/: React SPA)
 
 ## Frontend
 
-React 18 + TypeScript · Vite 5 (SWC) · Tailwind 3 + shadcn/ui · React Router 6 (lazy pages) · TanStack Query 5 · React Hook Form + Zod · Lucide · PGlite (online demo only).
+React 18 + TypeScript · Vite 8 (Rolldown, SWC) · Tailwind 3 + shadcn/ui · React Router 7 (lazy pages, imports from `react-router`) · TanStack Query 5 · React Hook Form · Lucide · PGlite (online demo only).
 
 - Call the API with `useFinance` / `useFinanceMutation` (`src/lib/api.ts`); route paths are in `src/lib/config.ts`.
 - **Numbers from Postgres may arrive as strings:** coerce with `Number()`.
