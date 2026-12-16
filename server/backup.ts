@@ -16,7 +16,10 @@ import type { Db } from "./db";
 
 const DAILY_KEEP = 7;
 const WEEKLY_KEEP = 4;
-const FILE = /^kontomate-(\d{4}-\d{2}-\d{2})(?:-\d{6})?\.tar\.gz$/;
+/** kontomate-<day>[-<time>][-before-delete].tar.gz */
+const FILE = /^kontomate-(\d{4}-\d{2}-\d{2})(?:-\d{6})?(-before-delete)?\.tar\.gz$/;
+/** Backups made by "Delete all data" are kept apart from the daily rotation: the newest few. */
+const BEFORE_DELETE_KEEP = 3;
 
 const stamp = (d = new Date()) => d.toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-");
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -35,8 +38,8 @@ export function listBackups(dir: string): BackupInfo[] {
     .sort((a, b) => b.created.localeCompare(a.created));
 }
 
-/** Writes a backup now; returns its path. */
-export async function backupNow(db: Db, dir: string, label = ""): Promise<string> {
+/** Writes a backup now; returns its path. label: "" or "-before-delete". */
+export async function backupNow(db: Db, dir: string, label: "" | "-before-delete" = ""): Promise<string> {
   fs.mkdirSync(dir, { recursive: true });
   const blob = await db.pg.dumpDataDir("gzip");
   const file = path.join(dir, `kontomate-${day()}-${stamp().slice(9)}${label}.tar.gz`);
@@ -46,17 +49,19 @@ export async function backupNow(db: Db, dir: string, label = ""): Promise<string
   return file;
 }
 
-/** The daily backup, if today has none yet; then drops old ones. */
+/** The daily backup, if today has none yet (a before-delete backup doesn't count); then drops old ones. */
 export async function dailyBackup(db: Db, dir: string, log: (m: string) => void = console.log): Promise<void> {
   const today = day();
-  if (listBackups(dir).some((b) => b.name.startsWith(`kontomate-${today}`))) return;
+  if (listBackups(dir).some((b) => b.name.startsWith(`kontomate-${today}`) && !FILE.exec(b.name)![2])) return;
   const file = await backupNow(db, dir);
   log(`backup written: ${file}`);
   prune(dir);
 }
 
 function prune(dir: string) {
-  const all = listBackups(dir); // newest first
+  const every = listBackups(dir); // newest first
+  const beforeDelete = every.filter((b) => FILE.exec(b.name)![2]);
+  const all = every.filter((b) => !FILE.exec(b.name)![2]);
   const keep = new Set<string>();
   // The newest backup of each of the newest 7 days…
   const days = new Set<string>();
@@ -77,6 +82,7 @@ function prune(dir: string) {
     keep.add(b.name);
   }
   for (const b of all) if (!keep.has(b.name)) fs.rmSync(b.file, { force: true });
+  for (const b of beforeDelete.slice(BEFORE_DELETE_KEEP)) fs.rmSync(b.file, { force: true });
 }
 
 /**

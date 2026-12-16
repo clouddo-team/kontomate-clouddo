@@ -25,7 +25,7 @@ const ACTIVITY = ["mousemove", "mousedown", "keydown", "touchstart", "wheel"] as
 
 const lockCall = (body: Record<string, unknown>) => apiPost<LockStatus>(config.routes.lock, body);
 
-function useLockStatus() {
+export function useLockStatus() {
   return useQuery({ queryKey: LOCK_KEY, queryFn: () => lockCall({ action: "status" }), staleTime: 30_000 });
 }
 

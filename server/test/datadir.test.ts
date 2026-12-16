@@ -41,6 +41,13 @@ async function api(body: Record<string, unknown>) {
   });
   return { status: r.status, body: await r.json() as Record<string, unknown> };
 }
+async function post(route: string, body: Record<string, unknown>) {
+  const token = fs.readFileSync(path.join(app.appDir, "token"), "utf8").trim();
+  const r = await fetch(`http://127.0.0.1:${app.server.port}/api/${route}`, {
+    method: "POST", headers: { "Content-Type": "application/json", Cookie: `kontomate_local=${token}` }, body: JSON.stringify(body),
+  });
+  return { status: r.status, body: await r.json() as Record<string, unknown> };
+}
 async function restarted() {
   for (let i = 0; i < 50 && !pendingRestart; i++) await new Promise((r) => setTimeout(r, 50));
   await pendingRestart;
@@ -145,6 +152,23 @@ try {
   await restarted();
   check("back home: data there, pointer gone, moved copy removed", app.appDir === base && await count("Before backup") === 1
     && !fs.existsSync(path.join(base, "location.json")) && !fs.existsSync(path.join(moved, "data")), fs.readdirSync(base));
+
+  // --- Delete all data: with the app lock on it needs the password, and a backup comes first ---
+  r = await post("lock", { action: "set", password: "correct horse", idle_minutes: 0 });
+  check("the app lock is on", r.body.enabled === true, r);
+  r = await post("data-delete", { confirm: "ИЗТРИЙ" });
+  check("delete all without the lock password is refused", r.body.error === "wrong_password" && await count("Before backup") === 1, r);
+  r = await post("data-delete", { confirm: "ИЗТРИЙ", password: "correct horse" });
+  check("delete all with the lock password deletes", r.status === 200 && await count("Before backup") === 0, r);
+  st = await api({ action: "status" });
+  const kept = (st.body.backups as { name: string }[]).find((b) => b.name.endsWith("-before-delete.tar.gz"));
+  check("a backup was made first and is offered for restore", !!kept, st.body.backups);
+  r = await api({ action: "restore", name: kept?.name });
+  check("restoring it restarts", r.body.restarting === true, r);
+  await restarted();
+  r = await post("lock", { action: "unlock", password: "correct horse" });
+  check("…and brings the data back", r.body.locked === false && await count("Before backup") === 1, r);
+  await post("lock", { action: "remove", current: "correct horse" });
 } finally {
   await app.close();
   fs.rmSync(tmp, { recursive: true, force: true });

@@ -124,6 +124,13 @@ export function createRoutes({ db, files, lock, ai: aiSettings, connections, mcp
     },
     "POST /api/data-delete": async (b) => {
       if (b.confirm !== DELETE_TOKEN) return fail("confirm_delete");
+      // With the app lock on, deleting needs its password too: an open, unlocked window (or a program holding the
+      // local token) alone can't wipe the data.
+      if (lock?.status().enabled) {
+        try { await lock.unlock(b.password); } catch (e) { if (e instanceof LockError) return fail(e.message); throw e; }
+      }
+      // A backup first, kept apart from the daily rotation, so Restore can bring the data back.
+      if (files) await backupNow(db, files.backupDir, "-before-delete");
       await connections?.forgetAll(); // close the bank consents and forget every key first
       return ok(await db.internal("data.delete_all", { confirm: b.confirm }));
     },
