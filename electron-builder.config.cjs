@@ -21,7 +21,8 @@ module.exports = {
   // No Ed25519 key signs latest.yml yet: only electron-updater 7 checks one. Same as electron-builder 26 did.
   updateManifest: false,
   // Unsigned builds (by choice): there is no certificate publisher to check updates against. electron-updater 6
-  // skipped that check for an unsigned app anyway; electron-builder 27 wants it said.
+  // skipped that check for an unsigned app anyway; electron-builder 27 wants it said. electron/updater.ts therefore
+  // only notifies and links to the download until a signed release can turn this check back on.
   win: { target: [{ target: "nsis", arch: ["x64"] }], verifyUpdateCodeSignature: false },
   nsis: {
     oneClick: false,

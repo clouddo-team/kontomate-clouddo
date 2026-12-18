@@ -619,7 +619,7 @@ const en = {
   "update.text": "You have KontoMate {version}. Checking for updates is the only time KontoMate contacts us (GitHub).",
   "update.auto": "Check for updates automatically",
   "update.autoText": "At the start and every 6 hours. A new version downloads in the background and installs when you close KontoMate.",
-  "update.autoTextMac": "At the start and every 6 hours. On a Mac KontoMate can't update itself yet: you get a link to download the new version.",
+  "update.autoTextMac": "At the start and every 6 hours. KontoMate can't install an update by itself yet: you get a link to download the new version.",
   "update.status": "Status",
   "update.idle": "Not checked yet.",
   "update.checking": "Checking…",

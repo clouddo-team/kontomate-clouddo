@@ -36,23 +36,26 @@ function elements(xml: string, tag: string): Record<string, string>[] {
 const textOf = (xml: string, tag: string) => xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))?.[1] ?? null;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const UA = { "User-Agent": "KontoMate (+https://kontomate.com)" };
 
 async function fetchStatement(env: Env): Promise<string> {
   const send = await fetch(`${FLEX}/SendRequest?t=${encodeURIComponent(env.IBKR_FLEX_TOKEN as string)}&q=${encodeURIComponent(env.IBKR_FLEX_QUERY_ID as string)}&v=3`, {
-    headers: { "User-Agent": "KontoMate (+https://kontomate.com)" },
+    headers: UA, redirect: "error",
   });
   const sendXml = await send.text();
   if (textOf(sendXml, "Status") !== "Success") {
     throw new ApiError(textOf(sendXml, "ErrorMessage") ? `IBKR Flex: ${textOf(sendXml, "ErrorMessage")}` : "ibkr_refused", 502);
   }
   const ref = textOf(sendXml, "ReferenceCode");
-  const url = textOf(sendXml, "Url") || `${FLEX}/GetStatement`;
+  // IBKR's own guide says to ignore the <Url> in this response and retrieve the statement from GetStatement.
+  // The Flex token goes only to that fixed address, and a redirect is not followed.
+  const url = `${FLEX}/GetStatement`;
 
   // The statement is generated asynchronously; poll for up to ~40 s.
   for (let attempt = 0; attempt < 10; attempt++) {
     await sleep(attempt === 0 ? 2000 : 4000);
     const res = await fetch(`${url}?t=${encodeURIComponent(env.IBKR_FLEX_TOKEN as string)}&q=${ref}&v=3`, {
-      headers: { "User-Agent": "KontoMate (+https://kontomate.com)" },
+      headers: UA, redirect: "error",
     });
     const xml = await res.text();
     if (xml.includes("<FlexQueryResponse")) return xml;

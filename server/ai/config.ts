@@ -51,6 +51,9 @@ export function insecureAiUrl(baseUrl: string): boolean {
   if (u.protocol !== "http:") return true;
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (host === "localhost" || /\.(localhost|local|lan|internal|home\.arpa)$/.test(host)) return false;
+  // Node's URL parser turns a decimal IPv4 (134744072) into 8.8.8.8. A host that is still all digits is refused,
+  // so it is not treated as a machine name on the home network.
+  if (/^\d+$/.test(host)) return true;
   if (!host.includes(".") && !host.includes(":")) return false; // a machine name on the home network
   const v4 = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(host);
   if (v4) {

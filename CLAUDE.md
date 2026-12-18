@@ -33,7 +33,7 @@ BrowserWindow → http://127.0.0.1:<port>/__open?t=<token>  (src/: React SPA)
 - **Backups** (`server/backup.ts`): PGlite data-dir dumps (gzipped tar) daily (7 daily + 4 weekly kept) and before a version upgrade. *Restore* writes `restore.json` and restarts; at start `applyPendingRestore` keeps the current data in `backups/before-restore-*`, checks the tarball really is a data dir (`isDataDirTarball`: PGlite silently starts empty from a bad one) and rolls back on failure.
 - **Keys** (`server/connections/keys.ts`, `server/ai/config.ts`): encrypted with Electron `safeStorage` (OS key store); never in backups or exports.
 - **App lock** (`server/lock.ts`): optional password (scrypt), locks the API after idle minutes.
-- **Updates** (`electron/updater.ts`): electron-updater against GitHub Releases of `hadesflow-ai/kontomate`; Windows and AppImage install themselves, macOS and .deb get a download link. Switch in `<appDir>/update.json`, on by default. The only call home.
+- **Updates** (`electron/updater.ts`): electron-updater against GitHub Releases of `hadesflow-ai/kontomate`. Releases are unsigned, so every system only checks and links to the download; auto-install stays off until a signed release. Switch in `<appDir>/update.json`, on by default. The only call home.
 - **Packaging:** `npm run package` → `scripts/package-desktop.mjs` stages `release/app` and runs electron-builder (`electron-builder.config.cjs`); unsigned. Tag `v<version>` → `.github/workflows/release.yml` builds all three systems into a draft release with SHA-256 sums.
 
 ## Business logic in Postgres

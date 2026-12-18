@@ -1,5 +1,5 @@
 // Settings → Updates (electron/updater.ts): the version, the on/off switch, "Check now", and "Restart to update" once a
-// download is ready. macOS (unsigned) only links to the download page. Hidden where updates aren't possible
+// download is ready. Unsigned releases only link to the download page. Hidden where updates aren't possible
 // (development, npm run serve, a .deb install).
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";

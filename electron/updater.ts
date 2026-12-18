@@ -1,8 +1,9 @@
 /**
  * Updates from GitHub Releases (electron-updater), the app's only call home. On by default, switch in Settings.
  *
- * - Windows (NSIS) and Linux (AppImage): download in the background, install when the app quits or on "Restart now".
- * - macOS: an unsigned app can't replace itself, so only the check runs and Settings links to the download page.
+ * - Every system only checks and links to the download. The installers are unsigned, so nothing is downloaded or
+ *   installed by itself (electron-builder.config.cjs). Turn auto-install back on with the signature check, once a
+ *   certificate signs the release.
  * - Not packaged (development) or a .deb install: no updater (status "unsupported").
  * The switch lives in <appDir>/update.json, not the database, so it is read before anything else starts.
  */
@@ -24,7 +25,7 @@ export async function createUpdater(opts: {
     try { return (JSON.parse(fs.readFileSync(file, "utf8")) as { enabled?: boolean }).enabled !== false; } catch { return true; }
   };
   const status: UpdateStatus = {
-    version: opts.version, enabled: readEnabled(), state: "idle", mode: opts.platform === "darwin" ? "notify" : "install",
+    version: opts.version, enabled: readEnabled(), state: "idle", mode: "notify",
     releases_url: RELEASES_URL,
   };
   // A .deb or rpm install has no APPIMAGE variable and can't update itself.
@@ -35,8 +36,9 @@ export async function createUpdater(opts: {
   }
 
   const { autoUpdater } = (await import("electron-updater")).default ?? (await import("electron-updater"));
-  autoUpdater.autoDownload = status.mode === "install";
-  autoUpdater.autoInstallOnAppQuit = status.mode === "install";
+  // Unsigned releases are not installed from here. A signed release can set these from status.mode === "install".
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.logger = { info: (m: unknown) => opts.log(`update: ${m}`), warn: (m: unknown) => opts.log(`update: ${m}`),
     error: (m: unknown) => opts.log(`update error: ${m}`), debug: () => {} } as never;
 
