@@ -41,6 +41,13 @@ const apiPort = await new Promise((resolve, reject) => {
   });
   server.on("exit", (code) => reject(new Error(`the local server stopped (${code})`)));
 });
+server.removeAllListeners("exit");
+server.on("exit", (code) => {
+  if (code) {
+    console.error(`the local server stopped (${code})`);
+    process.exit(code);
+  }
+});
 const stop = () => { server.kill(); process.exit(0); };
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);

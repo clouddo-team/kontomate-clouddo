@@ -92,7 +92,7 @@ const count = async (sql: string) => (await db.one<{ n: number }>(sql))?.n ?? -1
   check("plain http is fine on this computer and the home network", ["http://localhost:11434/v1", "http://127.0.0.1:1234/v1",
     "http://192.168.1.20:11434/v1", "http://10.0.0.5/v1", "http://172.20.0.2/v1", "http://nas.local:11434/v1", "http://gaming-pc:1234/v1",
     "http://[::1]:11434/v1", "http://100.101.102.103/v1"].every((u) => !insecureAiUrl(u))
-    && ["http://8.8.8.8/v1", "http://172.32.0.1/v1", "http://[2001:db8::1]/v1", "http://ai.example.com/v1"].every(insecureAiUrl)
+    && ["http://8.8.8.8/v1", "http://172.32.0.1/v1", "http://[2001:db8::1]/v1", "http://ai.example.com/v1", "http://134744072/v1"].every(insecureAiUrl)
     && !insecureAiUrl("https://ai.example.com/v1"), null);
   r = await call("/api/ai", { action: "set", provider: "openrouter", key: "sk-or-test-1234abcd" });
   check("saving a key: configured, only the last 4 characters come back", r.data.configured === true && r.data.key_hint === "…abcd" && !JSON.stringify(r.data).includes("sk-or"), r);

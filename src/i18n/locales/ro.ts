@@ -620,7 +620,7 @@ const ro: Messages = {
   "update.text": "Ai KontoMate {version}. Verificarea actualizărilor este singura dată când KontoMate ne contactează (GitHub).",
   "update.auto": "Verifică automat actualizările",
   "update.autoText": "La pornire și la fiecare 6 ore. O versiune nouă se descarcă în fundal și se instalează când închizi KontoMate.",
-  "update.autoTextMac": "La pornire și la fiecare 6 ore. Pe Mac, KontoMate nu se poate încă actualiza singur: primești un link pentru noua versiune.",
+  "update.autoTextMac": "La pornire și la fiecare 6 ore. KontoMate nu se poate încă actualiza singur: primești un link pentru noua versiune.",
   "update.status": "Stare",
   "update.idle": "Nu s-a verificat încă.",
   "update.checking": "Se verifică…",

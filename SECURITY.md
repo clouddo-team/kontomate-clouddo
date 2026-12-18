@@ -10,7 +10,7 @@ Include what you found, how to reproduce it, and which version you tested. We an
 
 ## Supported versions
 
-Only the latest release gets fixes. KontoMate updates itself on Windows and Linux (AppImage); on macOS and with the .deb, download the new version.
+Only the latest release gets fixes. Releases are unsigned, so KontoMate checks for a new version and links to the download; it does not install the update itself.
 
 ## What KontoMate is designed to protect
 

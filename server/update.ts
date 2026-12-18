@@ -4,7 +4,7 @@ export interface UpdateStatus {
   enabled: boolean;
   /** unsupported: development or a .deb/.rpm install; latest: checked, nothing new. */
   state: "idle" | "unsupported" | "checking" | "latest" | "available" | "downloading" | "ready" | "error";
-  /** install: downloads and installs itself (Windows, AppImage); notify: only tells (unsigned macOS). */
+  /** install: downloads and installs itself; notify: only tells, and links to the download (unsigned releases). */
   mode: "install" | "notify";
   available?: string;
   progress?: number;

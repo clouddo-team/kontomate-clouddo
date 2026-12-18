@@ -620,7 +620,7 @@ const it: Messages = {
   "update.text": "Hai KontoMate {version}. Il controllo aggiornamenti è l’unica volta in cui KontoMate ci contatta (GitHub).",
   "update.auto": "Controlla gli aggiornamenti automaticamente",
   "update.autoText": "All’avvio e ogni 6 ore. Una nuova versione si scarica in background e si installa quando chiudi KontoMate.",
-  "update.autoTextMac": "All’avvio e ogni 6 ore. Su Mac KontoMate non può ancora aggiornarsi da solo: ricevi un link per scaricare la nuova versione.",
+  "update.autoTextMac": "All’avvio e ogni 6 ore. KontoMate non può ancora aggiornarsi da solo: ricevi un link per scaricare la nuova versione.",
   "update.status": "Stato",
   "update.idle": "Non ancora controllato.",
   "update.checking": "Controllo in corso…",

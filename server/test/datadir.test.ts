@@ -68,6 +68,11 @@ try {
   const sibling2 = await page("/..%5Cdist-electron%5Csecret.txt");
   check("…not with backslashes either", sibling2.status === 404 && !sibling2.text.includes("not for the web"), sibling2);
   check("a broken escape is a 400", (await page("/%E0%A4%A")).status === 400, null);
+  fs.renameSync(path.join(staticDir, "index.html"), path.join(staticDir, "index.html.bak"));
+  const missing = await page("/");
+  check("a missing app page is a 404, and the server stays up", missing.status === 404 && (await page("/favicon.ico")).status === 404, missing);
+  fs.renameSync(path.join(staticDir, "index.html.bak"), path.join(staticDir, "index.html"));
+  check("the app page is served again", (await page("/")).text === "<!doctype html>", null);
 
   // --- Restore ---
   await app.db.finance("transactions.add", { amount: -10, description: "Before backup", booked_at: today });
