@@ -90,11 +90,16 @@ export function startServer({ routes, staticDir, token, port = 0, devOrigin, log
     try { file = path.join(root, decodeURIComponent(urlPath)); } catch { res.writeHead(400).end(); return; }
     // Inside root only: an encoded "..%2F" must not reach a sibling folder whose name starts the same (dist-electron).
     if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(404).end(); return; }
-    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    const stat = (p: string) => { try { return fs.statSync(p); } catch { return null; } };
+    let info = stat(file);
+    if (!info || info.isDirectory()) {
       // SPA: unknown paths without a file extension get the app (React Router).
       if (/\.[a-z0-9]+$/i.test(urlPath)) { res.writeHead(404).end(); return; }
       file = path.join(root, "index.html");
+      info = stat(file);
     }
+    // `npm run dev` leaves dist/ empty: Vite serves the app. A missing file must 404, not crash the process.
+    if (!info || info.isDirectory()) { res.writeHead(404).end(); return; }
     const ext = path.extname(file).toLowerCase();
     res.writeHead(200, {
       "Content-Type": TYPES[ext] ?? "application/octet-stream",
@@ -103,7 +108,9 @@ export function startServer({ routes, staticDir, token, port = 0, devOrigin, log
       "X-Frame-Options": "DENY",
       "Referrer-Policy": "no-referrer",
     });
-    fs.createReadStream(file).pipe(res);
+    const stream = fs.createReadStream(file);
+    stream.on("error", () => { if (!res.writableEnded) res.end(); });
+    stream.pipe(res);
   };
 
   const server = http.createServer(async (req, res) => {
